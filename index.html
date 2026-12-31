@@ -3,251 +3,92 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 බයිබල් පොරොන්දු වචනය</title>
-  <meta property="og:title" content="2027 බයිබල් පොරොන්දු වචනය" />
-  <meta property="og:description" content="2027 අලුත් අවුරුදු බයිබල් පොරොන්දු වචන 50 (සිංහල / தமிழ்)" />
-  <meta property="og:type" content="website" />
+  <title>2027 පොරොන්දු වචනය</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.16);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --locked: #334155;
-      --ok: #22c55e;
-      --err: #ef4444;
+      --bg: #0f172a; --card: #1e293b; --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16); --text: #f8fafc;
+      --muted: #94a3b8; --locked: #334155; --ok: #22c55e; --err: #ef4444;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Noto Sans Sinhala", "Noto Sans Tamil", sans-serif;
+      margin: 0; font-family: system-ui, -apple-system, "Noto Sans Sinhala", "Noto Sans Tamil", sans-serif;
       background: radial-gradient(circle at top, #1e293b, var(--bg) 65%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 20px 16px 88px;
+      color: var(--text); min-height: 100vh; padding: 20px 16px 88px;
     }
-    .wrap { max-width: 960px; margin: 0 auto; }
+    .wrap { max-width: 920px; margin: 0 auto; }
     header { text-align: center; margin-bottom: 22px; }
-    h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.55rem, 4vw, 2.25rem);
-      color: #fde68a;
-    }
+    h1 { margin: 0 0 6px; font-size: clamp(1.55rem, 4vw, 2.2rem); color: #fde68a; }
     .sub { color: var(--muted); margin: 0 0 14px; font-size: 0.95rem; }
     .lang-bar {
-      display: inline-flex;
-      gap: 6px;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 4px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      display: inline-flex; gap: 6px; background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255,255,255,0.14); padding: 4px; border-radius: 999px; margin-bottom: 12px;
     }
     .lang-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      cursor: pointer;
+      border: 0; background: transparent; color: var(--muted);
+      padding: 6px 14px; border-radius: 999px; font-weight: 700; cursor: pointer;
     }
-    .lang-btn.active {
-      background: var(--accent);
-      color: #0f172a;
-    }
+    .lang-btn.active { background: var(--accent); color: #0f172a; }
     .status-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255,255,255,0.12);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.9rem;
     }
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--err);
-    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--err); }
     .dot.ok { background: var(--ok); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-      gap: 10px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
     button.tile {
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 13px 8px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+      border: 1px solid rgba(255,255,255,0.14); background: var(--card); color: var(--text);
+      border-radius: 14px; padding: 13px 8px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
       transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
-    button.tile:hover:not(:disabled) {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-    button.tile .owner-top {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #fde68a;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      min-height: 1.05em;
-    }
+    button.tile:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent); background: var(--accent-soft); }
+    button.tile .owner-top { font-size: 0.74rem; font-weight: 700; color: #fde68a; min-height: 1.05em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     button.tile .num { font-size: 1.4rem; font-weight: 700; color: #fde68a; }
-    button.tile .tag {
-      font-size: 0.72rem;
-      color: var(--muted);
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    button.tile.locked {
-      background: var(--locked);
-      opacity: 0.88;
-      cursor: not-allowed;
-    }
-    button.tile.locked .num { color: #cbd5e1; }
-    button.tile.locked .tag { color: #fca5a5; font-weight: 600; }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
+    button.tile .tag { font-size: 0.72rem; color: var(--muted); }
+    button.tile.locked { background: var(--locked); opacity: 0.88; cursor: not-allowed; }
+    button.tile.locked .tag { color: #fca5a5; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 620px;
-      max-height: 85vh;
-      overflow-y: auto;
-      background: #0f172a;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    }
-    .modal h2 { margin: 0 0 10px; color: #fde68a; font-size: 1.25rem; }
-    .owner-badge {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fde68a;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      margin-bottom: 6px;
-    }
-    .verse {
-      font-size: 1.12rem;
-      line-height: 2.0;
-      margin: 12px 0 12px;
-      color: var(--text);
-    }
+    .modal { width: 100%; max-width: 580px; max-height: 85vh; overflow-y: auto; background: #0f172a; border: 1px solid rgba(245,158,11,0.45); border-radius: 18px; padding: 24px; }
+    .modal h2 { margin: 0 0 10px; color: #fde68a; }
+    .owner-badge { display: inline-block; background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.4); color: #fde68a; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; margin-bottom: 6px; }
+    .verse { font-size: 1.12rem; line-height: 1.95; margin: 12px 0; }
     .ref { color: var(--accent); font-weight: 600; margin-bottom: 20px; }
-    .btn {
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .btn { border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
     .btn-primary { background: var(--accent); color: #0f172a; }
     .btn-ghost { background: #334155; color: var(--text); }
     .btn-danger { background: #dc2626; color: #fff; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-    .admin-fab {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      z-index: 40;
-      background: #1e293b;
-      color: #fde68a;
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      border-radius: 999px;
-      padding: 11px 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    input[type="text"], input[type="password"] {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #fff;
-      font-size: 1rem;
-      margin: 10px 0 14px;
-    }
-    .unlock-list {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin: 12px 0 16px;
-    }
-    .unlock-list button {
-      padding: 8px 4px;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #e2e8f0;
-      cursor: pointer;
-      font-size: 0.76rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .unlock-list button.is-locked {
-      border-color: #f59e0b;
-      color: #fde68a;
-    }
+    .admin-fab { position: fixed; right: 16px; bottom: 16px; z-index: 40; background: #1e293b; color: #fde68a; border: 1px solid rgba(245,158,11,0.5); border-radius: 999px; padding: 11px 16px; font-weight: 700; cursor: pointer; }
+    input[type="text"], input[type="password"] { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #475569; background: #1e293b; color: #fff; font-size: 1rem; margin: 10px 0 14px; }
+    .unlock-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0 16px; }
+    .unlock-list button { padding: 8px 4px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; cursor: pointer; font-size: 0.78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .unlock-list button.is-locked { border-color: #f59e0b; color: #fde68a; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1 id="pageTitle">2027 බයිබල් පොරොන්දු වචනය</h1>
-      <p class="sub" id="pageSub">අංකයක් තෝරා ඔබේ නම ඇතුළත් කර 2027 බයිබල් පොරොන්දු වචනය ලබාගන්න</p>
+      <h1 id="pageTitle">2027 පොරොන්දු වචනය</h1>
+      <p class="sub" id="pageSub">අංකයක් තෝරා ඔබේ නම ඇතුළත් කර පොරොන්දු වචනය ලබාගන්න</p>
       <div class="lang-bar">
         <button class="lang-btn active" id="langSi" type="button">සිංහල</button>
         <button class="lang-btn" id="langTa" type="button">தமிழ்</button>
       </div>
       <br />
-      <div class="status-bar">
-        <span class="dot" id="syncDot"></span>
-        <span id="remainingText">ඉතිරි වචන: 50 / 50</span>
-      </div>
+      <div class="status-bar"><span class="dot" id="syncDot"></span><span id="remainingText">ඉතිරි වචන: 30 / 30</span></div>
     </header>
-
     <main class="grid" id="grid"></main>
   </div>
 
   <button class="admin-fab" id="adminBtn">🔒 Admin</button>
 
-  <!-- Name Modal -->
   <div class="modal-backdrop" id="nameModal">
     <div class="modal">
-      <h2 id="nameModalTitle">අංකය #1 තෝරන්න</h2>
-      <p class="sub" id="namePrompt">ඔබේ නම ඇතුළත් කරන්න (අංකය ඔබේ නමින් Lock වනු ඇත):</p>
+      <h2 id="nameModalTitle">අංකය</h2>
+      <p class="sub" id="namePrompt">ඔබේ නම ඇතුළත් කරන්න (අංකය ඔබේ නමින් Lock වේ):</p>
       <input type="text" id="nameInput" placeholder="උදා: සදිෂ්" maxlength="30" />
       <div class="row">
         <button class="btn btn-ghost" id="cancelNameBtn">අවලංගු කරන්න</button>
@@ -256,20 +97,16 @@
     </div>
   </div>
 
-  <!-- Promise Modal -->
   <div class="modal-backdrop" id="promiseModal">
     <div class="modal">
       <h2 id="modalTitle">පොරොන්දු වචනය</h2>
       <div class="owner-badge" id="modalOwner"></div>
       <p class="verse" id="modalVerse"></p>
       <div class="ref" id="modalRef"></div>
-      <div class="row">
-        <button class="btn btn-primary" id="closePromiseBtn">හරි</button>
-      </div>
+      <div class="row"><button class="btn btn-primary" id="closePromiseBtn">හරි</button></div>
     </div>
   </div>
 
-  <!-- Admin Modal -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal">
       <h2 id="adminTitle">Admin Panel</h2>
@@ -293,135 +130,91 @@
   </div>
 
   <script>
-    const TOTAL_COUNT = 50;
+    const TOTAL = 30;
     const DB_URL = "https://promise-2027-default-rtdb.asia-southeast1.firebasedatabase.app/promise2027.json";
     const ADMIN_PIN = "2027";
-    let lang = "si";
-    let activeNum = null;
-    let pendingNum = null;
+    let lang = "si", locked = {}, pendingNum = null, activeNum = null;
 
     const UI = {
       si: {
-        title: "2027 බයිබල් පොරොන්දු වචනය",
-        sub: "අංකයක් තෝරා ඔබේ නම ඇතුළත් කර 2027 බයිබල් පොරොන්දු වචනය ලබාගන්න",
-        remaining: (n) => `ඉතිරි වචන: ${n} / ${TOTAL_COUNT}`,
-        pick: "තෝරන්න",
-        lockedTag: "🔒 Selected",
-        defaultOwner: "Selected",
-        nameModalTitle: (n) => `අංකය #${n} තෝරන්න`,
-        namePrompt: "ඔබේ නම ඇතුළත් කරන්න (අංකය ඔබේ නමින් Lock වනු ඇත):",
-        namePlaceholder: "උදා: සදිෂ්",
-        nameRequired: "කරුණාකර ඔබේ නම ඇතුළත් කරන්න!",
-        cancel: "අවලංගු කරන්න",
-        confirm: "තහවුරු කරන්න",
+        title: "2027 පොරොන්දු වචනය",
+        sub: "අංකයක් තෝරා ඔබේ නම ඇතුළත් කර පොරොන්දු වචනය ලබාගන්න",
+        rem: (n) => `ඉතිරි වචන: ${n} / ${TOTAL}`,
+        pick: "තෝරන්න", lockedTag: "🔒 Selected",
+        nameTitle: (n) => `අංකය #${n} තෝරන්න`,
+        namePrompt: "ඔබේ නම ඇතුළත් කරන්න (අංකය ඔබේ නමින් Lock වේ):",
+        namePh: "උදා: සදිෂ්", nameReq: "කරුණාකර නම ඇතුළත් කරන්න!",
+        cancel: "අවලංගු කරන්න", confirm: "තහවුරු කරන්න",
         modalTitle: (n) => `පොරොන්දු වචනය #${n}`,
-        ownerBadge: (name) => `තෝරාගත්තේ: ${name}`,
-        ok: "හරි",
-        adminTitle: "Admin Panel",
-        pinPrompt: "Admin PIN ඇතුළත් කරන්න:",
+        owner: (name) => `තෝරාගත්තේ: ${name}`, ok: "හරි",
+        adminTitle: "Admin Panel", pinPrompt: "Admin PIN ඇතුළත් කරන්න:",
         unlockPrompt: "Locked අංකයක් click කර Unlock කරන්න:",
-        close: "වසන්න",
-        enter: "ඇතුළු වන්න",
-        wrongPin: "PIN වැරදියි!"
+        close: "වසන්න", enter: "ඇතුළු වන්න", wrongPin: "PIN වැරදියි!"
       },
       ta: {
-        title: "2027 வேதாகம வாக்குத்தத்தம்",
-        sub: "ஒரு எண்ணைத் தேர்ந்தெடுத்து உங்கள் பெயரை உள்ளிட்டு 2027 வாக்குத்தத்தத்தைப் பெறுங்கள்",
-        remaining: (n) => `மீதமுள்ள வார்த்தைகள்: ${n} / ${TOTAL_COUNT}`,
-        pick: "தேர்வு செய்க",
-        lockedTag: "🔒 Selected",
-        defaultOwner: "Selected",
-        nameModalTitle: (n) => `எண் #${n} தேர்வு`,
+        title: "2027 வாக்குத்தத்த வார்த்தை",
+        sub: "ஒரு எண்ணைத் தேர்ந்தெடுத்து உங்கள் பெயரை உள்ளிட்டு வாக்குத்தத்தத்தைப் பெறுங்கள்",
+        rem: (n) => `மீதமுள்ள வார்த்தைகள்: ${n} / ${TOTAL}`,
+        pick: "தேர்வு செய்க", lockedTag: "🔒 Selected",
+        nameTitle: (n) => `எண் #${n} தேர்வு`,
         namePrompt: "உங்கள் பெயரை உள்ளிடவும் (எண் உங்கள் பெயரில் Lock ஆகும்):",
-        namePlaceholder: "உதா: சதிஷ்",
-        nameRequired: "தயவுசெய்து உங்கள் பெயரை உள்ளிடவும்!",
-        cancel: "ரத்து செய்",
-        confirm: "உறுதி செய்",
+        namePh: "உதா: சதிஷ்", nameReq: "தயவுசெய்து உங்கள் பெயரை உள்ளிடவும்!",
+        cancel: "ரத்து செய்", confirm: "உறுதி செய்",
         modalTitle: (n) => `வாக்குத்தத்த வார்த்தை #${n}`,
-        ownerBadge: (name) => `தேர்ந்தெடுத்தவர்: ${name}`,
-        ok: "சரி",
-        adminTitle: "Admin Panel",
-        pinPrompt: "Admin PIN உள்ளிடவும்:",
+        owner: (name) => `தேர்ந்தெடுத்தவர்: ${name}`, ok: "சரி",
+        adminTitle: "Admin Panel", pinPrompt: "Admin PIN உள்ளிடவும்:",
         unlockPrompt: "Locked எண்ணை அழுத்தி Unlock செய்யவும்:",
-        close: "மூடு",
-        enter: "உள்ளே செல்க",
-        wrongPin: "PIN தவறானது!"
+        close: "மூடு", enter: "உள்ளே செல்க", wrongPin: "PIN தவறானது!"
       }
     };
 
-    const BIBLE_REFERENCES = [
-      { si: { ref: "ගණන් කථාව 6:24–26", note: "2027 වසරේදී දෙවියන්වහන්සේගේ ආශීර්වාදය, ආරක්ෂාව, කරුණාව සහ සමාදානය ඔබේ ජීවිතයත් පවුලත් වටා රැකවරණයක් වේවා. සෑම පියවරකදීම සාමය හා ගෞරවය ඔබට හිමි වේ." }, ta: { ref: "எண்ணாகமம் 6:24–26", note: "2027 ஆண்டில் கடவுளின் ஆசீர்வாதமும், பாதுகாப்பும், கிருபையும், சமாதானமும் உங்கள் வாழ்விலும் குடும்பத்திலும் நிலைத்திருக்கட்டும். ஒவ்வொரு அடியிலும் அமைதியும் உயர்வும் கிடைக்கும்." } },
-      { si: { ref: "යෙරෙමියා 29:11–12", note: "නපුරට නොව යහපතටත්, බලාපොරොත්තු පිරි අනාගතයකටත් ඇති සැලැස්ම 2027දී ඉෂ්ට වේ. ඔබේ යාච්ඤාවන්ට සවන් දී නිවැරදි මඟ පෙන්වීම ලැබෙනු ඇත." }, ta: { ref: "எரேமியா 29:11–12", note: "தீமைக்கல்ல நன்மைக்கும், நம்பிக்கை நிறைந்த எதிர்காலத்திற்குமான திட்டம் 2027இல் நிறைவேறும். உங்கள் ஜெபங்களுக்குப் பதிலளித்து சரியான வழிநடத்துதல் கிடைக்கும்." } },
-      { si: { ref: "පිලිප්පි 4:13", note: "ඔබේම සීමා ඉක්මවා ශක්තිය දෙන තැනැත්තාගේ බලයෙන් 2027 අභියෝග ජය ගැනීමට හැකියාව ලැබේ. වෙහෙසට පත් වූ විට පවා අලුත් ධෛර්යය ඔබට ලැබේ." }, ta: { ref: "பிலிப்பியர் 4:13", note: "உங்கள் எல்லைகளைக் கடந்து பலன் தருகிறவரின் வல்லமையால் 2027 சவால்களை வெல்லும் உறுதி கிடைக்கும். சோர்ந்த நேரங்களிலும் புதிய தைரியம் பிறக்கும்." } },
-      { si: { ref: "යෙසායා 41:10", note: "බිය නොවන්න—දෙවියන්වහන්සේ ඔබ සමඟ සිටිමින් ශක්තිමත් කර, උපකාර කර, දකුණු අතින් අල්ලා ගන්නා පොරොන්දුව 2027 පුරා ඔබේ සවිය වේ." }, ta: { ref: "ஏசாயா 41:10", note: "பயப்படாதீர்கள்—கடவுள் உங்களோடு இருந்து பலப்படுத்தி, உதவி செய்து, வலது கரத்தால் தாங்கும் வாக்குறுதி 2027 முழுவதும் உங்கள் பலமாகும்." } },
-      { si: { ref: "ගීතාවලිය 37:5–6", note: "ඔබේ මාර්ගය භාර දී විශ්වාස කරන විට, 2027දී සැඟවුණු යුක්තිය හා ආලෝකය එළිදරව් වී ඔබේ ක්‍රියා ස්ථිර වේ." }, ta: { ref: "சங்கீதம் 37:5–6", note: "உங்கள் வழியை ஒப்படைத்து நம்பும்போது, 2027இல் நீதியும் ஒளியும் வெளிப்பட்டு உங்கள் செயல்கள் உறுதியாகும்." } },
-      { si: { ref: "රෝම 8:28", note: "ප්‍රේම කරන අයගේ ජීවිතයේ සියලු සිදුවීම් අවසානයේ යහපත පිණිස එකට ක්‍රියා කරන බවට සහතිකය. කිසිම ප්‍රමාදයක් ඔබේ ආශීර්වාදය නවත්වන්නේ නැත." }, ta: { ref: "ரோமர் 8:28", note: "அன்புகூருவோரின் வாழ்வில் சகலமும் இறுதியில் நன்மைக்கேதுவாகச் செயல்படும் உறுதிப்பாடு. எந்தத் தாமதமும் உங்கள் ஆசீர்வாதத்தைத் தடுக்காது." } },
-      { si: { ref: "ගීතාවලිය 23:1–3", note: "එඬේරාගේ රැකවරණයෙන් කිසිදු හිඟයකින් තොරව නිසල දිය ළඟට ගෙන ගොස්, 2027දී ඔබේ ප්‍රාණය ප්‍රබෝධ කරන පොරොන්දුව." }, ta: { ref: "சங்கீதம் 23:1–3", note: "மேய்ப்பரின் பராமரிப்பால் குறைவுமின்றி அமர்ந்த தண்ணீரிடம் நடத்தி, 2027இல் உங்கள் ஆன்மாவைத் தேற்றும் வாக்குறுதி." } },
-      { si: { ref: "මතෙව් 6:33–34", note: "රාජ්‍යයත් ධර්මිෂ්ඨකමත් මුල් තැනට තබන විට අවශ්‍ය සියල්ල එකතු කර දෙන බවත්, හෙට ගැන අනවශ්‍ය බරක් නොගත යුතු බවත්." }, ta: { ref: "மத்தேயு 6:33–34", note: "ராஜ்யத்தையும் நீதியையும் முதலில் தேடும்போது மற்றவை சேர்க்கப்படும் என்றும், நாளைக்குக் கவலைப்பட வேண்டாம் என்றும் கூறும் வாக்குறுதி." } },
-      { si: { ref: "යොහන් 14:27", note: "ලෝකය දෙන තාවකාලික සැනසීමට වඩා ගැඹුරු, සිත් කැලඹීම දුරු කරන සැබෑ සමාදානයක් 2027දී ඔබේ හදවතේ රඳනු ඇත." }, ta: { ref: "யோவான் 14:27", note: "உலகம் தரும் தற்காலிக ஆறுதலை விட ஆழமான, மனக்கலக்கத்தை நீக்கும் உண்மையான சமாதானம் 2027இல் உங்கள் இதயத்தில் நிலைத்திருக்கும்." } },
-      { si: { ref: "යෙසායා 40:31", note: "බලා සිටින්නන්ට අලුත් ශක්තිය ලැබී, වෙහෙස නොවී රාජාලියෙකු මෙන් ඉහළට නැඟීමේ පොරොන්දුව." }, ta: { ref: "ஏசாயா 40:31", note: "காத்திருப்போர் புதுப் பலனடைந்து, சோர்வின்றி கழுகு போல உயர எழும்பும் வாக்குறுதி." } },
-      { si: { ref: "හිතෝපදේශ 3:5–6", note: "සම්පූර්ණ හදවතින් විශ්වාස කර, සියලු මාර්ගවලදී උන්වහන්සේ සිහි කරන විට 2027දී ඔබේ මාවත් සමතලා වේ." }, ta: { ref: "நீதிமொழிகள் 3:5–6", note: "முழு இருதயத்தோடு நம்பி எல்லா வழிகளிலும் நினைக்கும்போது 2027இல் உங்கள் பாதைகள் செவ்வையாகும்." } },
-      { si: { ref: "2 කොරින්ති 12:9", note: "දුර්වලකම් මැද පවා කරුණාව ප්‍රමාණවත් වන බවත්, එම තැන්වලදීම දෙවියන්වහන්සේගේ බලය සම්පූර්ණ වන බවත්." }, ta: { ref: "2 கொரிந்தியர் 12:9", note: "பலவீனங்களுக்கு நடுவிலும் கிருபை போதுமானதாக இருந்து, அந்த இடங்களிலேயே கடவுளின் வல்லமை பூரணமாகும் வாக்குறுதி." } },
-      { si: { ref: "පිලිප්පි 4:4–5", note: "සෑම කලම ස්වාමින්වහන්සේ තුළ ප්‍රීති වීමටත්, මෘදුකම හා කරුණාව අන් අයට ප්‍රකාශ කිරීමටත් 2027 ආරාධනය." }, ta: { ref: "பிலிப்பியர் 4:4–5", note: "எப்போதும் கர்த்தருக்குள் மகிழ்ச்சியாயிருந்து, சாந்தகுணத்தையும் அன்பையும் பிறருக்கு வெளிப்படுத்தும் 2027 அழைப்பு." } },
-      { si: { ref: "ගීතාවලිය 23:6", note: "ජීවිතයේ සියලු දිනවලදී යහපත්කම හා කරුණාව පසුපස එන බවට ඇති විශ්වාසය; කිසිම අඳුරු කාලයකදී ඔබ තනි නොවේ." }, ta: { ref: "சங்கீதம் 23:6", note: "வாழ்வின் எல்லா நாட்களிலும் நன்மையும் கிருபையும் தொடரும் நம்பிக்கை; இருண்ட நேரங்களிலும் நீங்கள் தனித்திருக்க மாட்டீர்கள்." } },
-      { si: { ref: "පිලිප්පි 4:6–7", note: "ස්තුති දීම සමඟ යාච්ඤා කරන විට, සියලු බුද්ධිය ඉක්මවා යන සමාදානය 2027දී ඔබේ සිත හා සිතුවිලි රකිනු ඇත." }, ta: { ref: "பிலிப்பியர் 4:6–7", note: "நன்றியுடன் ஜெபிக்கும்போது, எல்லாப் புத்திக்கும் மேலான சமாதானம் 2027இல் உங்கள் மனதையும் எண்ணங்களையும் காக்கும்." } },
-      { si: { ref: "යොහන් 1:5, 9", note: "අඳුරේ බබළන සැබෑ ආලෝකය සෑම මනුෂ්‍යයෙකුටම මඟ පෙන්වයි; 2027 ගමන් මඟද එම ආලෝකයෙන් එළිය වේ." }, ta: { ref: "யோவான் 1:5, 9", note: "இருளில் பிரகாசிக்கும் மெய்யான ஒளி அனைவருக்கும் வழி காட்டும்; 2027 பயணமும் அந்த ஒளியால் பிரகாசிக்கும்." } },
-      { si: { ref: "යාකොබ් 1:5–6", note: "ප්‍රඥාව අඩු විට කිසි සැකයකින් තොරව ඇදහිල්ලෙන් ඉල්ලන අයට නොමසුරුව ප්‍රඥාව ලැබෙන බවට පොරොන්දුව." }, ta: { ref: "யாக்கோபு 1:5–6", note: "ஞானம் குறைவுபடும்போது சந்தேகமின்றி நம்பிக்கையோடு கேட்போருக்குக் குறைவின்றி ஞானம் கிடைக்கும் வாக்குறுதி." } },
-      { si: { ref: "ගීතාවලිය 121:5–7", note: "දිවා රෑ දෙකේම ආරක්ෂකයා ලෙස සිටිමින් සියලු නපුරෙන් රැක ගන්නා බවට සහතිකය 2027දීත් ස්ථිරය." }, ta: { ref: "சங்கீதம் 121:5–7", note: "பகலும் இரவும் காப்பாளராக இருந்து சகல தீங்கிலிருந்தும் காக்கும் உறுதிப்பாடு 2027இலும் நிலையானது." } },
-      { si: { ref: "1 කොරින්ති 13:8, 13", note: "කිසිදා නොවැටෙන ප්‍රේමය සහ ඇදහිල්ල, බලාපොරොත්තුව, ප්‍රේමය යන ගුණාංගවල ශ්‍රේෂ්ඨත්වය ඔබේ පවුලේ පදනම වේවා." }, ta: { ref: "1 கொரிந்தியர் 13:8, 13", note: "ஒருபோதும் ஒழியாத அன்பும், விசுவாசம், நம்பிக்கை, அன்பு ஆகியவற்றின் மேன்மையும் உங்கள் குடும்பத்தின் அடித்தளமாகட்டும்." } },
-      { si: { ref: "යෙසායා 55:11–12", note: "දෙවියන්වහන්සේගේ වචනය නිෂ්ඵල නොවී, තම අරමුණ ඉෂ්ට කර සඵල වන බවට පොරොන්දුව; ඔබ ප්‍රීතියෙන් ඉදිරියට යයි." }, ta: { ref: "ஏசாயா 55:11–12", note: "கடவுளின் வார்த்தை வீணாகாமல், தம் சித்தத்தை நிறைவேற்றி வாய்க்கும் வாக்குறுதி; நீங்கள் மகிழ்ச்சியுடன் முன்னேறுவீர்கள்." } },
-      { si: { ref: "මතෙව් 19:26", note: "මිනිස් සීමාවන් ඉක්මවා දෙවියන්වහන්සේට සියල්ල කළ හැකි බවට ඇති බලාපොරොත්තුව, 2027දී වසා තිබුණු දොරටු විවෘත කරයි." }, ta: { ref: "மத்தேயு 19:26", note: "மனித வரம்புகளைக் கடந்து கடவுளால் சகலமும் கூடும் என்ற நம்பிக்கை, 2027இல் மூடப்பட்ட கதவுகளைத் திறக்கும்." } },
-      { si: { ref: "ද්විතීය කථාව 28:12", note: "ස්වර්ගීය ධන ගබඩාව විවෘත කර, නියම කාලයට ආශීර්වාද වර්ෂාව දී ඔබේ අත්වල ක්‍රියාවලට සාර්ථකත්වය දෙන පොරොන්දුව." }, ta: { ref: "உபாகமம் 28:12", note: "நல்ல பொக்கிஷசாலையைத் திறந்து, தகுந்த காலத்தில் மழையைப் பொழிந்து கைகளின் செயல்களை ஆசீர்வதிக்கும் வாக்குறுதி." } },
-      { si: { ref: "හිතෝපදේශ 18:10", note: "ස්වාමින්වහන්සේගේ නාමය බලවත් කුළුණක් ලෙස ආරක්ෂාව සපයයි; 2027දී ඔබේ නිවස හා හදවත එම රැකවරණය තුළ සුරක්ෂිතය." }, ta: { ref: "நீதிமொழிகள் 18:10", note: "கர்த்தரின் நாமம் பலத்த துருமாக இருந்து பாதுகாப்பளிக்கும்; 2027இல் உங்கள் இல்லமும் இதயமும் அந்த அடைக்கலத்தில் பாதுகாப்பாக இருக்கும்." } },
-      { si: { ref: "යෙසායා 43:18–19", note: "පුරාණ දේවල් පසුපස තබා, කාන්තාරයේ පවා අලුත් මාවත් හා ගංගා සාදන නව ආරම්භයක් 2027දී ඔබට හිමි වේ." }, ta: { ref: "ஏசாயா 43:18–19", note: "பழையவற்றை மறந்து, வனாந்தரத்திலும் புதிய வழிகளையும் ஆறுகளையும் உண்டாக்கும் புதிய தொடக்கம் 2027இல் உங்களுக்குக் கிடைக்கும்." } },
-      { si: { ref: "3 යොහන් 1:2", note: "ආත්මයේ සරුසාරකමත්, සෞඛ්‍යයත්, සමෘධියත් පතා කරන ආශීර්වාද යාච්ඤාව 2027 පුරා ඔබේ ජීවිතයේ සැබෑ වේවා." }, ta: { ref: "3 யோவான் 1:2", note: "ஆத்துமாவின் செழிப்பும், ஆரோக்கியமும், சுகமும் நிலைத்திருக்கக் கோரும் ஆசீர்வாத ஜெபம் 2027 முழுவதும் நிறைவேறட்டும்." } },
-      { si: { ref: "රෝම 8:38–39", note: "කිසිදු බලවේගයකට හෝ තත්වයකට දෙවියන්වහන්සේගේ ප්‍රේමයෙන් වෙන් කළ නොහැකි බවට සහතිකය ඔබේ නොසැලෙන විශ්වාසය වේ." }, ta: { ref: "ரோமர் 8:38–39", note: "எந்த சக்தியாலும் சூழ்நிலையாலும் கடவுளின் அன்பிலிருந்து பிரிக்க முடியாது என்ற உறுதிப்பாடு உங்கள் அசையாத நம்பிக்கையாகும்." } },
-      { si: { ref: "යොහන් 15:11", note: "ප්‍රීතිය සම්පූර්ණ වන ලෙස දෙන අභ්‍යන්තර සතුටේ පොරොන්දුව 2027දී ඔබේ හදවතේ සිනහව හා කෘතඥතාව රඳවයි." }, ta: { ref: "யோவான் 15:11", note: "சந்தோஷம் நிறைவாக இருக்கும்படி அருளப்படும் அகமகிழ்ச்சியின் வாக்குறுதி 2027இல் உங்கள் மகிழ்ச்சியையும் நன்றியையும் காக்கும்." } },
-      { si: { ref: "ගීතාවලිය 32:8", note: "යා යුතු මාර්ගය උගන්වා, ඇස තබා උපදෙස් දෙන දිව්‍ය මඟ පෙන්වීම 2027 තීරණවලදී ඔබට පැහැදිලිව පෙනේ." }, ta: { ref: "சங்கீதம் 32:8", note: "நடக்க வேண்டிய வழியைக் காட்டி, கண் வைத்து ஆலோசனை கூறும் வழிகாட்டுதல் 2027 முடிவுகளில் தெளிவாகும்." } },
-      { si: { ref: "යොහන් 8:32, 36", note: "සැබෑව දැනගැනීමෙන් ලැබෙන නිදහස හා ආත්මික විමුක්තිය ඔබේ ජීවිතයේ බැඳීම් බිඳ දමා නව නිදහසක් ගෙන එයි." }, ta: { ref: "யோவான் 8:32, 36", note: "சத்தியத்தை அறிவதன் மூலம் கிடைக்கும் விடுதலையும் மீட்பும் உங்கள் வாழ்வில் புதிய சுதந்திரத்தைக் கொண்டு வரும்." } },
-      { si: { ref: "මතෙව් 28:20", note: "යුගය අවසන් වන තෙක් සෑම කලම සමඟ සිටින පොරොන්දුව 2027 පුරා ඔබේ සෑම ගමනකදීම ස්ථිරව පවතී." }, ta: { ref: "மத்தேயு 28:20", note: "உலக முடிவுவரை எப்போதும் உடனிருக்கும் வாக்குறுதி 2027 முழுவதும் உங்கள் ஒவ்வொரு பயணத்திலும் உறுதியாக இருக்கும்." } },
-      { si: { ref: "ගීතාවලිය 1:3", note: "නියම කාලයට ඵල දරන සමෘධිමත් ජීවිතයක් 2027දී ඔබට හිමි වේ; ඔබ කරන කාර්යයන් මැලවෙන්නේ නැත." }, ta: { ref: "சங்கீதம் 1:3", note: "தகுந்த காலத்தில் கனிகொடுக்கும் செழிப்பான வாழ்வு 2027இல் கிடைக்கும்; உங்கள் செயல்கள் வாடாமல் வளரும்." } },
-      { si: { ref: "ගීතාවලිය 20:4", note: "හදවතේ ඉල්ලීම් ඉෂ්ට වී, ඔබේ සැලසුම් සියල්ල සඵල වන ආශීර්වාදය 2027දී ඔබේ මාවතට එක් වේ." }, ta: { ref: "சங்கீதம் 20:4", note: "இருதய விருப்பங்களும் ஆலோசனைகளும் நிறைவேறும் ஆசீர்வாதம் 2027இல் உங்கள் பாதையில் இணையும்." } },
-      { si: { ref: "ගීතාවලිය 34:10", note: "ස්වාමින්වහන්සේ සොයන්නන්ට කිසිදු යහපතකින් අඩු නොවන බවට පොරොන්දුව ඔබේ පවුලේ අවශ්‍යතා සපුරාලයි." }, ta: { ref: "சங்கீதம் 34:10", note: "கர்த்தரைத் தேடுவோருக்கு எந்த நன்மையிலும் குறைவில்லை என்ற வாக்குறுதி உங்கள் குடும்பத் தேவைகளை நிறைவு செய்யும்." } },
-      { si: { ref: "ගීතාවලිය 46:1", note: "විපත්ති කාලයේ සරණ හා ශක්තිය වන රැකවරණය 2027දී හදිසි අභියෝග මැද පවා ඔබේ ස්ථිර පදනම වේ." }, ta: { ref: "சங்கீதம் 46:1", note: "ஆபத்துக்காலத்தில் அடைக்கலமும் பலனும் தரும் பாதுகாப்பு 2027இல் திடீர் சவால்களிலும் உறுதியான அடித்தளமாகும்." } },
-      { si: { ref: "ගීතාවලිය 91:11", note: "සියලු මාර්ගවලදී රැක ගැනීමේ පොරොන්දුව 2027 ගමන් බිමන් හා සේවාවන් සුරක්ෂිත කරයි." }, ta: { ref: "சங்கீதம் 91:11", note: "எல்லா வழிகளிலும் காக்கும் வாக்குறுதி 2027 பயணங்களையும் பணிகளையும் பாதுகாக்கும்." } },
-      { si: { ref: "ගීතාවලිය 118:24", note: "ප්‍රීති වීමට සුදුසු දවසේ ආශීර්වාදය 2027 සෑම දිනකම කෘතඥතාවෙන් පිළිගැනීමට ඔබට උපකාර කරයි." }, ta: { ref: "சங்கீதம் 118:24", note: "மகிழ்ந்து களிகூரும் நாளின் ஆசீர்வாதம் 2027இன் ஒவ்வொரு நாளையும் நன்றியுடன் எதிர்கொள்ள உதவும்." } },
-      { si: { ref: "ගීතාවලිය 138:8", note: "ඔබ වෙනුවෙන් ආරම්භ කළ කාර්යය සම්පූර්ණ කරන පොරොන්දුව 2027දී අතරමඟ නතර වූ බලාපොරොත්තු සම්පූර්ණ කරයි." }, ta: { ref: "சங்கீதம் 138:8", note: "உங்களுக்காகத் தொடங்கியதை நிறைவேற்றும் வாக்குறுதி 2027இல் நின்ற நம்பிக்கைகளைப் பூர்த்தி செய்யும்." } },
-      { si: { ref: "හිතෝපදේශ 16:3", note: "කාර්යයන් භාර දෙන විට සැලසුම් ස්ථිර වන පොරොන්දුව 2027 ව්‍යාපාර හා වෘත්තීය ඉලක්ක සාර්ථක කරයි." }, ta: { ref: "நீதிமொழிகள் 16:3", note: "செயல்களை ஒப்படைக்கும்போது திட்டங்கள் உறுதியாகும் வாக்குறுதி 2027 முயற்சிகளை வெற்றியடையச் செய்யும்." } },
-      { si: { ref: "යෙසායා 40:29", note: "වෙහෙසට පත් වූවන්ට ශක්තිය වැඩි වන පොරොන්දුව 2027දී දුර්වල යැයි සිතෙන මොහොතක පවා නව ජවයක් දෙයි." }, ta: { ref: "ஏசாயா 40:29", note: "சோர்ந்திருப்பவருக்குப் பலன் பெருகும் வாக்குறுதி 2027இல் பலவீனமான நேரங்களிலும் புது உற்சாகம் தரும்." } },
-      { si: { ref: "යෙසායා 54:10", note: "කඳු සෙලවුණත් නොසැලෙන කරුණාව හා සමාදාන ගිවිසුම 2027 පුරා ඔබේ සබඳතා හා නිවස රකී." }, ta: { ref: "ஏசாயா 54:10", note: "மலைகள் பெயர்ந்தாலும் அசையாத கிருபையும் சமாதான உடன்படிக்கையும் 2027 முழுவதும் உங்கள் இல்லத்தைக் காக்கும்." } },
-      { si: { ref: "යෙසායා 60:1", note: "ආලෝකය පැමිණි විට නැඟිට බැබළීමේ පොරොන්දුව 2027දී ඔබේ කීර්තිය හා සේවය නව මට්ටමකට ඔසවයි." }, ta: { ref: "ஏசாயா 60:1", note: "ஒளி வரும்போது எழும்பிப் பிரகாசிக்கும் வாக்குறுதி 2027இல் உங்கள் வாழ்வையும் பணியையும் உயர்த்தும்." } },
-      { si: { ref: "නාහුම් 1:7", note: "ශරණාගත වන්නන් හඳුනා ගන්නා රැකවරණය 2027දී විශ්වාසයේ මාවතේ යන ඔබට සැබෑ ආරක්ෂාව වේ." }, ta: { ref: "நாகூம் 1:7", note: "அண்டிக்கொள்வோரைக் காக்கும் அடைக்கலம் 2027இல் நம்பிக்கையுடன் நடக்கும் உங்களுக்கு உண்மையான பாதுகாப்பாகும்." } },
-      { si: { ref: "සෙපනියා 3:17", note: "ප්‍රීතියෙන් ප්‍රේම කරන සමිඳුන්ගේ සහභාගීත්වය 2027දී නිහඬව සිටින තැන්වල පවා නව සැනසීමක් ගෙන එයි." }, ta: { ref: "செப்பனியா 3:17", note: "மகிழ்ச்சியோடு அன்புகூரும் இறைவனின் துணை 2027இல் அமைதியான தருணங்களிலும் புதிய ஆறுதல் தரும்." } },
-      { si: { ref: "මලාකි 3:10", note: "ස්වර්ගයේ කවුළු විවෘත කර ඉඩ මදි තරම් ආශීර්වාද වර්ෂාව දෙන පොරොන්දුව 2027දී ඔබේ කෘතඥතාවට ප්‍රතිචාර දක්වයි." }, ta: { ref: "மல்கியா 3:10", note: "வானத்தின் பலகணிகள் திறந்து கொள்ளாத அளவு ஆசீர்வாதம் பொழியும் வாக்குறுதி 2027இல் உங்கள் நன்றிக்குப் பதிலளிக்கும்." } },
-      { si: { ref: "මතෙව් 11:28", note: "වෙහෙසුණු හා බරින් පීඩිත සිත්වලට සැබෑ විවේකය දෙන ආරාධනය 2027දී ඔබේ ආත්මයට සැහැල්ලුවක් ගෙන එයි." }, ta: { ref: "மத்தேயு 11:28", note: "இளைப்பாறுதல் தரும் அழைப்பு 2027இல் பாரமான மனதிற்கு உண்மையான நிம்மதியைத் தரும்." } },
-      { si: { ref: "ලූක් 1:37", note: "දෙවියන්වහන්සේගේ කිසිම වචනයක් නිෂ්ඵල නොවන බවට සහතිකය 2027දී කළ නොහැකි යැයි සිතුණු දේවල් පවා ඉෂ්ට කරයි." }, ta: { ref: "லூக்கா 1:37", note: "கடவுளின் எந்த வார்த்தையும் பலனற்றுப் போகாது என்ற உறுதிப்பாடு 2027இல் முடியாத காரியங்களையும் நிறைவேற்றும்." } },
-      { si: { ref: "රෝම 15:13", note: "බලාපොරොත්තුවේ දෙවියන්වහන්සේ විශ්වාසය තුළ සියලු සාමය හා ප්‍රීතිය 2027දී ඔබ තුළ පුරවන සේක." }, ta: { ref: "ரோமர் 15:13", note: "நம்பிக்கையின் கடவுள் விசுவாசத்தில் சகல சமாதானத்தையும் சந்தோஷத்தையும் 2027இல் உங்களில் நிரப்புவார்." } },
-      { si: { ref: "2 කොරින්ති 9:8", note: "සෑම කලම සෑම දෙයකින්ම සම්පූර්ණ කරුණාව ලැබී, යහපත් ක්‍රියාවලට සැමවිටම සූදානම් වන ආශීර්වාදය." }, ta: { ref: "2 கொரிந்தியர் 9:8", note: "எப்போதும் சகலத்திலும் சம்பூரண கிருபை பெற்று, நற்கிரியைகளில் சிறந்து விளங்கும் ஆசீர்வாதம்." } },
-      { si: { ref: "එපීස 3:20", note: "අප ඉල්ලන හෝ සිතන සියල්ලට වඩා අධිකව ක්‍රියා කරන බලය 2027දී ඔබේ බලාපොරොත්තු ඉක්මවා යයි." }, ta: { ref: "எபேசியர் 3:20", note: "நாம் வேண்டுவதற்கும் நினைப்பதற்கும் மேலாகச் செயல்படும் வல்லமை 2027இல் உங்கள் எதிர்பார்ப்புகளை மிஞ்சும்." } },
-      { si: { ref: "එළිදරව් 21:5", note: "සියල්ල අලුත් කරන ස්ථිර පොරොන්දුව 2027දී ඔබේ ජීවිතයට නව අරුතක් හා ස්ථිර බලාපොරොත්තුවක් ගෙන එයි." }, ta: { ref: "வெளிப்படுத்துதல் 21:5", note: "சகலத்தையும் புதிதாக்கும் உறுதியான வாக்குறுதி 2027இல் உங்கள் வாழ்விற்குப் புதிய அர்த்தத்தையும் நம்பிக்கையையும் தரும்." } }
+    const PROMISES = [
+      { si: { ref: "ගණන් කථාව 6:24–26", text: "ආශීර්වාදය, රැකවරණය, කරුණාව සහ සමාදානය 2027 පුරා ඔබේ ජීවිතයත් පවුලත් වටා පැතිරෙන පොරොන්දුව." }, ta: { ref: "எண்ணாகமம் 6:24–26", text: "ஆசீர்வாதம், பாதுகாப்பு, கிருபை, சமாதானம் 2027 முழுவதும் உங்கள் வாழ்வில் நிலைத்திருக்கும் வாக்குறுதி." } },
+      { si: { ref: "යෙරෙමියා 29:11", text: "නපුරට නොව යහපතටත්, බලාපොරොත්තු පිරි අනාගතයකටත් දෙවියන්වහන්සේ තබා ඇති සැලැස්ම." }, ta: { ref: "எரேமியா 29:11", text: "தீமைக்கல்ல நன்மைக்கும், நம்பிக்கை நிறைந்த எதிர்காலத்திற்குமான கடவுளின் திட்டம்." } },
+      { si: { ref: "පිලිප්පි 4:13", text: "ශක්තිය දෙන තැනැත්තාගේ බලයෙන් 2027 අභියෝග ජය ගැනීමේ විශ්වාසය." }, ta: { ref: "பிலிப்பியர் 4:13", text: "பலன் தருகிறவரின் வல்லமையால் 2027 சவால்களை வெல்லும் உறுதி." } },
+      { si: { ref: "යෙසායා 41:10", text: "බිය නොවන්න—ශක්තිමත් කර, උපකාර කර, දකුණු අතින් උසුලන පොරොන්දුව." }, ta: { ref: "ஏசாயா 41:10", text: "பயப்படாதீர்கள்—பலப்படுத்தி, உதவி செய்து, வலது கரத்தால் தாங்கும் வாக்குறுதி." } },
+      { si: { ref: "ගීතාවලිය 37:5", text: "මාර්ගය භාර දී විශ්වාස කරන විට ඉෂ්ට වී යුක්තිය එළිදරව් වීම." }, ta: { ref: "சங்கீதம் 37:5", text: "வழியை ஒப்படைத்து நம்பும்போது நிறைவேற்றி நீதியை வெளிப்படுத்தும் வாக்குறுதி." } },
+      { si: { ref: "රෝම 8:28", text: "දෙවියන්වහන්සේට ප්‍රේම කරන අයට සියල්ල යහපත පිණිස එකට ක්‍රියා කිරීම." }, ta: { ref: "ரோமர் 8:28", text: "அன்புகூருவோருக்குச் சகலமும் நன்மைக்கேதுவாகச் செயல்படும் உறுதிப்பாடு." } },
+      { si: { ref: "ගීතාවලිය 23:1–2", text: "එඬේරාගේ රැකවරණයෙන් කිසිදු හිඟයකින් තොරව ප්‍රාණය ප්‍රබෝධ වීම." }, ta: { ref: "சங்கீதம் 23:1–2", text: "மேய்ப்பரின் பராமரிப்பால் குறைவுமின்றி ஆன்மாவைத் தேற்றும் வாக்குறுதி." } },
+      { si: { ref: "මතෙව් 6:33", text: "රාජ්‍යයත් ධර්මිෂ්ඨකමත් මුල් තැනට තබන විට අවශ්‍ය දේ එකතු වීම." }, ta: { ref: "மத்தேயு 6:33", text: "ராஜ்யத்தையும் நீதியையும் முதலில் தேடும்போது மற்றவை சேரும் வாக்குறுதி." } },
+      { si: { ref: "යොහන් 14:27", text: "ලෝකය දෙන තාවකාලික සැනසීමට වඩා ගැඹුරු සමාදානයක් හදවතේ රැඳීම." }, ta: { ref: "யோவான் 14:27", text: "உலகம் தரும் ஆறுதலை விட ஆழமான சமாதானம் இதயத்தில் தங்கும் வாக்குறுதி." } },
+      { si: { ref: "යෙසායා 40:31", text: "බලා සිටින්නන්ට අලුත් ශක්තිය ලැබී වෙහෙස නොවී ඉහළට නැඟීම." }, ta: { ref: "ஏசாயா 40:31", text: "காத்திருப்போர் புதுப் பலனடைந்து சோர்வின்றி உயர எழும்பும் வாக்குறுதி." } },
+      { si: { ref: "හිතෝපදේශ 3:5", text: "සම්පූර්ණ විශ්වාසයෙන් සියලු මාර්ගවලදී උන්වහන්සේ සිහි කරන විට මාවත් සමතලා වීම." }, ta: { ref: "நீதிமொழிகள் 3:5", text: "முழு நம்பிக்கையோடு எல்லா வழிகளிலும் நினைக்கும்போது பாதைகள் செவ்வையாகும்." } },
+      { si: { ref: "2 කොරින්ති 12:9", text: "දුර්වලකම් මැද පවා කරුණාව ප්‍රමාණවත් වී බලය සම්පූර්ණ වීම." }, ta: { ref: "2 கொரிந்தியர் 12:9", text: "பலவீனங்களுக்கு நடுவிலும் கிருபை போதுமானதாக இருந்து வல்லமை பூரணமாகும்." } },
+      { si: { ref: "පිලිප්පි 4:4", text: "සෑම කලම ස්වාමින්වහන්සේ තුළ ප්‍රීති වීමටත් මෘදුකම පෙන්වීමටත් ආරාධනය." }, ta: { ref: "பிலிப்பியர் 4:4", text: "எப்போதும் கர்த்தருக்குள் மகிழ்ச்சியாயிருந்து சாந்தத்தை வெளிப்படுத்தும் அழைப்பு." } },
+      { si: { ref: "ගීතාවලිය 23:6", text: "ජීවිතයේ සියලු දිනවලදී යහපත්කම හා කරුණාව පසුපස එන විශ්වාසය." }, ta: { ref: "சங்கீதம் 23:6", text: "வாழ்வின் எல்லா நாட்களிலும் நன்மையும் கிருபையும் தொடரும் நம்பிக்கை." } },
+      { si: { ref: "පිලිප්පි 4:6", text: "ස්තුති දීම සමඟ යාච්ඤා කරන විට සියලු බුද්ධිය ඉක්මවා යන සාමය." }, ta: { ref: "பிலிப்பியர் 4:6", text: "நன்றியுடன் ஜெபிக்கும்போது எல்லாப் புத்திக்கும் மேலான அமைதி." } },
+      { si: { ref: "යොහන් 1:5", text: "අඳුරේ බබළන සැබෑ ආලෝකය 2027 ගමන් මඟ එළිය කරන පොරොන්දුව." }, ta: { ref: "யோவான் 1:5", text: "இருளில் பிரகாசிக்கும் மெய்யான ஒளி 2027 பயணத்தை ஒளிரச் செய்யும்." } },
+      { si: { ref: "යාකොබ් 1:5", text: "ඇදහිල්ලෙන් ඉල්ලන අයට නොමසුරුව ප්‍රඥාව ලැබෙන පොරොන්දුව." }, ta: { ref: "யாக்கோபு 1:5", text: "நம்பிக்கையோடு கேட்போருக்குக் குறைவின்றி ஞானம் கிடைக்கும் வாக்குறுதி." } },
+      { si: { ref: "ගීතාවලිය 121:5", text: "දිවා රෑ දෙකේම ආරක්ෂකයා ලෙස සිට සියලු නපුරෙන් රැක ගැනීම." }, ta: { ref: "சங்கீதம் 121:5", text: "பகலும் இரவும் காப்பாளராக இருந்து தீங்கிலிருந்தும் காக்கும் உறுதிப்பாடு." } },
+      { si: { ref: "1 කොරින්ති 13:8", text: "කිසිදා නොවැටෙන ප්‍රේමයේ ශ්‍රේෂ්ඨත්වය පවුලේ පදනම වීම." }, ta: { ref: "1 கொரிந்தியர் 13:8", text: "ஒருபோதும் ஒழியாத அன்பின் மேன்மை குடும்பத்தின் அடித்தளமாகும்." } },
+      { si: { ref: "යෙසායා 55:11", text: "දෙවියන්වහන්සේගේ වචනය නිෂ්ඵල නොවී තම අරමුණ ඉෂ්ට කර සඵල වීම." }, ta: { ref: "ஏசாயா 55:11", text: "கடவுளின் வார்த்தை வீணாகாமல் தம் சித்தத்தை நிறைவேற்றி வாய்க்கும்." } },
+      { si: { ref: "මතෙව් 19:26", text: "මිනිස් සීමාවන් ඉක්මවා දෙවියන්වහන්සේට සියල්ල කළ හැකි බවට බලාපොරොත්තුව." }, ta: { ref: "மத்தேயு 19:26", text: "மனித வரம்புகளைக் கடந்து கடவுளால் சகலமும் கூடும் என்ற நம்பிக்கை." } },
+      { si: { ref: "ද්විතීය කථාව 28:12", text: "ස්වර්ගීය ධන ගබඩාව විවෘත කර අත්වල ක්‍රියාවලට ආශීර්වාද කිරීම." }, ta: { ref: "உபாகமம் 28:12", text: "நல்ல பொக்கிஷசாலையைத் திறந்து கைகளின் செயல்களை ஆசீர்வதித்தல்." } },
+      { si: { ref: "හිතෝපදේශ 18:10", text: "ස්වාමින්වහන්සේගේ නාමය බලවත් කුළුණක් ලෙස ආරක්ෂාව සැපයීම." }, ta: { ref: "நீதிமொழிகள் 18:10", text: "கர்த்தரின் நாமம் பலத்த துருமாக இருந்து பாதுகாப்பளித்தல்." } },
+      { si: { ref: "යෙසායා 43:18–19", text: "පුරාණ දේවල් පසුපස තබා කාන්තාරයේ පවා අලුත් මාවත් හා ගංගා සෑදීම." }, ta: { ref: "ஏசாயா 43:18–19", text: "பழையவற்றை மறந்து வனாந்தரத்திலும் புதிய வழிகளும் ஆறுகளும் உருவாகும்." } },
+      { si: { ref: "3 යොහන් 1:2", text: "ආත්මයේ සරුසාරකමත්, සෞඛ්‍යයත්, සමෘධියත් පතා කරන ආශීර්වාදය." }, ta: { ref: "3 யோவான் 1:2", text: "ஆத்துமாவின் செழிப்பும், ஆரோக்கியமும், சுகமும் நிலைத்திருக்கும் ஆசீர்வாதம்." } },
+      { si: { ref: "රෝම 8:39", text: "කිසිදු බලවේගයකට දෙවියන්වහන්සේගේ ප්‍රේමයෙන් වෙන් කළ නොහැකි බව." }, ta: { ref: "ரோமர் 8:39", text: "எந்த சக்தியாலும் கடவுளின் அன்பிலிருந்து பிரிக்க முடியாது என்ற உறுதி." } },
+      { si: { ref: "යොහන් 15:11", text: "ප්‍රීතිය සම්පූර්ණ වන ලෙස දෙන අභ්‍යන්තර සතුටේ පොරොන්දුව." }, ta: { ref: "யோவான் 15:11", text: "சந்தோஷம் நிறைவாக இருக்கும்படி அருளப்படும் அகமகிழ்ச்சியின் வாக்குறுதி." } },
+      { si: { ref: "ගීතාවලිය 32:8", text: "යා යුතු මාර්ගය උගන්වා, ඇස තබා උපදෙස් දෙන දිව්‍ය මඟ පෙන්වීම." }, ta: { ref: "சங்கீதம் 32:8", text: "நடக்க வேண்டிய வழியைக் காட்டி ஆலோசனை கூறும் வழிகாட்டுதல்." } },
+      { si: { ref: "යොහන් 8:32", text: "සැබෑව දැනගැනීමෙන් ලැබෙන නිදහස හා ආත්මික විමුක්තිය." }, ta: { ref: "யோவான் 8:32", text: "சத்தியத்தை அறிவதன் மூலம் கிடைக்கும் விடுதலையும் மீட்பும்." } },
+      { si: { ref: "මතෙව් 28:20", text: "යුගය අවසන් වන තෙක් සෑම කලම සමඟ සිටින ස්ථිර පොරොන්දුව." }, ta: { ref: "மத்தேயு 28:20", text: "உலக முடிவுவரை எப்போதும் உடனிருக்கும் உறுதியான வாக்குறுதி." } }
     ];
 
-    let locked = {};
-    const gridEl = document.getElementById("grid");
-    const dotEl = document.getElementById("syncDot");
-    const remEl = document.getElementById("remainingText");
+    const getEntry = (n) => {
+      const v = locked[String(n)];
+      if (!v) return null;
+      return typeof v === "object" && v.name ? { name: String(v.name) } : { name: "Selected" };
+    };
 
-    function getLockEntry(num) {
-      const val = locked[String(num)];
-      if (!val) return null;
-      if (typeof val === "object" && val.name) return { name: String(val.name) };
-      return { name: UI[lang].defaultOwner };
-    }
-
-    function applyLanguage() {
+    function applyLang() {
       const t = UI[lang];
       document.documentElement.lang = lang;
       document.title = t.title;
       document.getElementById("pageTitle").textContent = t.title;
       document.getElementById("pageSub").textContent = t.sub;
       document.getElementById("namePrompt").textContent = t.namePrompt;
-      document.getElementById("nameInput").placeholder = t.namePlaceholder;
+      document.getElementById("nameInput").placeholder = t.namePh;
       document.getElementById("cancelNameBtn").textContent = t.cancel;
       document.getElementById("confirmNameBtn").textContent = t.confirm;
       document.getElementById("closePromiseBtn").textContent = t.ok;
@@ -434,188 +227,127 @@
       document.getElementById("langSi").classList.toggle("active", lang === "si");
       document.getElementById("langTa").classList.toggle("active", lang === "ta");
 
-      if (pendingNum !== null) {
-        document.getElementById("nameModalTitle").textContent = t.nameModalTitle(pendingNum);
-      }
+      if (pendingNum !== null) document.getElementById("nameModalTitle").textContent = t.nameTitle(pendingNum);
       if (activeNum !== null) {
-        const item = BIBLE_REFERENCES[activeNum - 1][lang];
-        const entry = getLockEntry(activeNum);
+        const entry = getEntry(activeNum);
+        const item = PROMISES[activeNum - 1][lang];
         document.getElementById("modalTitle").textContent = t.modalTitle(activeNum);
-        document.getElementById("modalOwner").textContent = t.ownerBadge(entry ? entry.name : t.defaultOwner);
-        document.getElementById("modalVerse").textContent = item.note;
+        document.getElementById("modalOwner").textContent = t.owner(entry ? entry.name : "Selected");
+        document.getElementById("modalVerse").textContent = `“${item.text}”`;
         document.getElementById("modalRef").textContent = `— ${item.ref}`;
       }
       renderGrid();
     }
 
-    function setSyncStatus(ok) {
-      dotEl.classList.toggle("ok", ok);
-    }
-
     function renderGrid() {
       const t = UI[lang];
-      gridEl.innerHTML = "";
-      let lockedCount = 0;
-
-      for (let i = 1; i <= TOTAL_COUNT; i++) {
-        const entry = getLockEntry(i);
-        const isLocked = Boolean(entry);
-        if (isLocked) lockedCount++;
-
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      let count = 0;
+      for (let i = 1; i <= TOTAL; i++) {
+        const entry = getEntry(i);
+        if (entry) count++;
         const btn = document.createElement("button");
-        btn.className = "tile" + (isLocked ? " locked" : "");
-        btn.disabled = isLocked;
-        const topName = isLocked ? `🔒 ${entry.name}` : "";
-        const tagText = isLocked ? t.lockedTag : t.pick;
-        btn.innerHTML = `<span class="owner-top">${topName}</span><span class="num">${i}</span><span class="tag">${tagText}</span>`;
-        btn.addEventListener("click", () => openNameModal(i));
-        gridEl.appendChild(btn);
+        btn.className = "tile" + (entry ? " locked" : "");
+        btn.disabled = Boolean(entry);
+        btn.innerHTML = `<span class="owner-top">${entry ? "🔒 " + entry.name : ""}</span><span class="num">${i}</span><span class="tag">${entry ? t.lockedTag : t.pick}</span>`;
+        btn.onclick = () => {
+          pendingNum = i;
+          document.getElementById("nameModalTitle").textContent = t.nameTitle(i);
+          document.getElementById("nameInput").value = "";
+          document.getElementById("nameModal").classList.add("open");
+          setTimeout(() => document.getElementById("nameInput").focus(), 50);
+        };
+        grid.appendChild(btn);
       }
-
-      remEl.textContent = t.remaining(TOTAL_COUNT - lockedCount);
+      document.getElementById("remainingText").textContent = t.rem(TOTAL - count);
       renderUnlockList();
-    }
-
-    function openNameModal(num) {
-      if (getLockEntry(num)) return;
-      pendingNum = num;
-      const t = UI[lang];
-      document.getElementById("nameModalTitle").textContent = t.nameModalTitle(num);
-      document.getElementById("nameInput").value = "";
-      document.getElementById("nameModal").classList.add("open");
-      setTimeout(() => document.getElementById("nameInput").focus(), 50);
     }
 
     async function fetchState() {
       try {
-        const res = await fetch(DB_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("DB error");
-        const data = await res.json();
-        locked = (data && data.locked && typeof data.locked === "object") ? data.locked : {};
-        setSyncStatus(true);
+        const r = await fetch(DB_URL, { cache: "no-store" });
+        if (!r.ok) throw 0;
+        const d = await r.json();
+        locked = (d && d.locked && typeof d.locked === "object") ? d.locked : {};
+        document.getElementById("syncDot").classList.add("ok");
         renderGrid();
-      } catch (e) {
-        setSyncStatus(false);
+      } catch {
+        document.getElementById("syncDot").classList.remove("ok");
       }
     }
 
     async function confirmSelection(num, name) {
-      if (getLockEntry(num)) return;
       const payload = { name, lang, at: Date.now() };
       locked[String(num)] = payload;
       activeNum = num;
       renderGrid();
-
       const t = UI[lang];
-      const item = BIBLE_REFERENCES[num - 1][lang];
+      const item = PROMISES[num - 1][lang];
       document.getElementById("modalTitle").textContent = t.modalTitle(num);
-      document.getElementById("modalOwner").textContent = t.ownerBadge(name);
-      document.getElementById("modalVerse").textContent = item.note;
+      document.getElementById("modalOwner").textContent = t.owner(name);
+      document.getElementById("modalVerse").textContent = `“${item.text}”`;
       document.getElementById("modalRef").textContent = `— ${item.ref}`;
       document.getElementById("promiseModal").classList.add("open");
-
       try {
-        await fetch(`${DB_URL.replace(".json", "")}/locked/${num}.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+        await fetch(`${DB_URL.replace(".json","")}/locked/${num}.json`, {
+          method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
         });
-        setSyncStatus(true);
-      } catch (e) {
-        setSyncStatus(false);
+        document.getElementById("syncDot").classList.add("ok");
+      } catch {
+        document.getElementById("syncDot").classList.remove("ok");
       }
     }
 
     function renderUnlockList() {
       const list = document.getElementById("unlockList");
       list.innerHTML = "";
-      for (let i = 1; i <= TOTAL_COUNT; i++) {
-        const entry = getLockEntry(i);
-        const isLocked = Boolean(entry);
+      for (let i = 1; i <= TOTAL; i++) {
+        const entry = getEntry(i);
         const b = document.createElement("button");
-        b.textContent = isLocked ? `🔒 ${i} ${entry.name}` : `${i}`;
-        if (isLocked) {
-          b.classList.add("is-locked");
-          b.title = `Unlock #${i} (${entry.name})`;
-        }
-        b.addEventListener("click", async () => {
+        b.textContent = entry ? `🔒 ${i} ${entry.name}` : `${i}`;
+        if (entry) b.classList.add("is-locked");
+        b.onclick = async () => {
           delete locked[String(i)];
           renderGrid();
-          try {
-            await fetch(`${DB_URL.replace(".json", "")}/locked/${i}.json`, { method: "DELETE" });
-            setSyncStatus(true);
-          } catch (e) {
-            setSyncStatus(false);
-          }
-        });
+          await fetch(`${DB_URL.replace(".json","")}/locked/${i}.json`, { method: "DELETE" }).catch(()=>{});
+        };
         list.appendChild(b);
       }
     }
 
-    document.getElementById("confirmNameBtn").addEventListener("click", () => {
+    document.getElementById("langSi").onclick = () => { lang = "si"; applyLang(); };
+    document.getElementById("langTa").onclick = () => { lang = "ta"; applyLang(); };
+    document.getElementById("confirmNameBtn").onclick = () => {
       const name = document.getElementById("nameInput").value.trim();
-      if (!name) {
-        alert(UI[lang].nameRequired);
-        return;
-      }
-      const num = pendingNum;
-      pendingNum = null;
+      if (!name) return alert(UI[lang].nameReq);
+      const num = pendingNum; pendingNum = null;
       document.getElementById("nameModal").classList.remove("open");
       confirmSelection(num, name);
-    });
-
-    document.getElementById("cancelNameBtn").addEventListener("click", () => {
-      pendingNum = null;
-      document.getElementById("nameModal").classList.remove("open");
-    });
-
-    document.getElementById("langSi").addEventListener("click", () => { lang = "si"; applyLanguage(); });
-    document.getElementById("langTa").addEventListener("click", () => { lang = "ta"; applyLanguage(); });
-
-    document.getElementById("closePromiseBtn").addEventListener("click", () => {
-      activeNum = null;
-      document.getElementById("promiseModal").classList.remove("open");
-    });
-
-    document.getElementById("adminBtn").addEventListener("click", () => {
+    };
+    document.getElementById("cancelNameBtn").onclick = () => { pendingNum = null; document.getElementById("nameModal").classList.remove("open"); };
+    document.getElementById("closePromiseBtn").onclick = () => { activeNum = null; document.getElementById("promiseModal").classList.remove("open"); };
+    document.getElementById("adminBtn").onclick = () => {
       document.getElementById("pinView").style.display = "block";
       document.getElementById("panelView").style.display = "none";
       document.getElementById("pinInput").value = "";
       document.getElementById("adminModal").classList.add("open");
-    });
-
-    document.getElementById("cancelPinBtn").addEventListener("click", () => {
-      document.getElementById("adminModal").classList.remove("open");
-    });
-
-    document.getElementById("closeAdminBtn").addEventListener("click", () => {
-      document.getElementById("adminModal").classList.remove("open");
-    });
-
-    document.getElementById("verifyPinBtn").addEventListener("click", () => {
+    };
+    document.getElementById("cancelPinBtn").onclick = () => document.getElementById("adminModal").classList.remove("open");
+    document.getElementById("closeAdminBtn").onclick = () => document.getElementById("adminModal").classList.remove("open");
+    document.getElementById("verifyPinBtn").onclick = () => {
       if (document.getElementById("pinInput").value.trim() === ADMIN_PIN) {
         document.getElementById("pinView").style.display = "none";
         document.getElementById("panelView").style.display = "block";
         renderUnlockList();
-      } else {
-        alert(UI[lang].wrongPin);
-      }
-    });
+      } else alert(UI[lang].wrongPin);
+    };
+    document.getElementById("resetAllBtn").onclick = async () => {
+      locked = {}; renderGrid();
+      await fetch(`${DB_URL.replace(".json","")}/locked.json`, { method: "DELETE" }).catch(()=>{});
+    };
 
-    document.getElementById("resetAllBtn").addEventListener("click", async () => {
-      locked = {};
-      renderGrid();
-      try {
-        await fetch(`${DB_URL.replace(".json", "")}/locked.json`, { method: "DELETE" });
-        setSyncStatus(true);
-      } catch (e) {
-        setSyncStatus(false);
-      }
-    });
-
-    applyLanguage();
-    fetchState();
-    setInterval(fetchState, 2500);
+    applyLang(); fetchState(); setInterval(fetchState, 2500);
   </script>
 </body>
 </html>
