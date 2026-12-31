@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 පොරොන්දු වචනය</title>
   <meta property="og:title" content="2027 පොරොන්දු වචනය" />
-  <meta property="og:description" content="2027 අලුත් අවුරුදු සිංහල සහ දෙමළ පොරොන්දු වචන 30" />
+  <meta property="og:description" content="2027 අලුත් අවුරුදු සිංහල සහ දෙමළ පොරොන්දු වචන 20" />
   <meta property="og:type" content="website" />
   <style>
     :root {
@@ -32,7 +32,7 @@
     header { text-align: center; margin-bottom: 22px; }
     h1 {
       margin: 0 0 6px;
-      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-size: clamp(1.55rem, 4vw, 2.25rem);
       color: #fde68a;
     }
     .sub { color: var(--muted); margin: 0 0 14px; font-size: 0.95rem; }
@@ -77,7 +77,7 @@
     .dot.ok { background: var(--ok); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
       gap: 10px;
     }
     button.tile {
@@ -85,7 +85,7 @@
       background: var(--card);
       color: var(--text);
       border-radius: 14px;
-      padding: 16px 8px;
+      padding: 14px 8px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -98,15 +98,32 @@
       border-color: var(--accent);
       background: var(--accent-soft);
     }
-    button.tile .num { font-size: 1.35rem; font-weight: 700; color: #fde68a; }
-    button.tile .tag { font-size: 0.72rem; color: var(--muted); }
+    button.tile .owner-top {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fde68a;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-height: 1.05em;
+    }
+    button.tile .num { font-size: 1.45rem; font-weight: 700; color: #fde68a; }
+    button.tile .tag {
+      font-size: 0.72rem;
+      color: var(--muted);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     button.tile.locked {
       background: var(--locked);
-      opacity: 0.72;
+      opacity: 0.88;
       cursor: not-allowed;
     }
     button.tile.locked .num { color: #cbd5e1; }
-    button.tile.locked .tag { color: #fca5a5; }
+    button.tile.locked .tag { color: #fca5a5; font-weight: 600; }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -120,7 +137,7 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       max-height: 85vh;
       overflow-y: auto;
       background: #0f172a;
@@ -130,10 +147,20 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
     .modal h2 { margin: 0 0 10px; color: #fde68a; font-size: 1.25rem; }
+    .owner-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
     .verse {
-      font-size: 1.1rem;
-      line-height: 1.9;
-      margin: 14px 0 12px;
+      font-size: 1.15rem;
+      line-height: 2.0;
+      margin: 12px 0 12px;
       color: var(--text);
     }
     .ref { color: var(--accent); font-weight: 600; margin-bottom: 20px; }
@@ -161,7 +188,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    input[type="password"] {
+    input[type="text"], input[type="password"] {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -173,7 +200,7 @@
     }
     .unlock-list {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin: 12px 0 16px;
     }
@@ -184,7 +211,10 @@
       background: #1e293b;
       color: #e2e8f0;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .unlock-list button.is-locked {
       border-color: #f59e0b;
@@ -196,7 +226,7 @@
   <div class="wrap">
     <header>
       <h1 id="pageTitle">2027 පොරොන්දු වචනය</h1>
-      <p class="sub" id="pageSub">අංකයක් තෝරා ඔබේ 2027 පොරොන්දු වචනය ලබාගන්න</p>
+      <p class="sub" id="pageSub">අංකයක් තෝරා ඔබේ නම ඇතුළත් කර පොරොන්දු වචනය ලබාගන්න</p>
       <div class="lang-bar">
         <button class="lang-btn active" id="langSi" type="button">සිංහල</button>
         <button class="lang-btn" id="langTa" type="button">தமிழ்</button>
@@ -204,7 +234,7 @@
       <br />
       <div class="status-bar">
         <span class="dot" id="syncDot"></span>
-        <span id="remainingText">ඉතිරි වචන: 30 / 30</span>
+        <span id="remainingText">ඉතිරි වචන: 20 / 20</span>
       </div>
     </header>
 
@@ -213,9 +243,24 @@
 
   <button class="admin-fab" id="adminBtn">🔒 Admin</button>
 
+  <!-- Name Modal -->
+  <div class="modal-backdrop" id="nameModal">
+    <div class="modal">
+      <h2 id="nameModalTitle">අංකය #1 තෝරන්න</h2>
+      <p class="sub" id="namePrompt">ඔබේ නම ඇතුළත් කරන්න (අංකය ඔබේ නමින් Lock වනු ඇත):</p>
+      <input type="text" id="nameInput" placeholder="උදා: සදිෂ්" maxlength="30" />
+      <div class="row">
+        <button class="btn btn-ghost" id="cancelNameBtn">අවලංගු කරන්න</button>
+        <button class="btn btn-primary" id="confirmNameBtn">තහවුරු කරන්න</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Promise Modal -->
   <div class="modal-backdrop" id="promiseModal">
     <div class="modal">
       <h2 id="modalTitle">පොරොන්දු වචනය</h2>
+      <div class="owner-badge" id="modalOwner"></div>
       <p class="verse" id="modalVerse"></p>
       <div class="ref" id="modalRef"></div>
       <div class="row">
@@ -224,6 +269,7 @@
     </div>
   </div>
 
+  <!-- Admin Modal -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal">
       <h2 id="adminTitle">Admin Panel</h2>
@@ -247,19 +293,29 @@
   </div>
 
   <script>
+    const TOTAL_COUNT = 20;
     const DB_URL = "https://promise-2027-default-rtdb.asia-southeast1.firebasedatabase.app/promise2027.json";
     const ADMIN_PIN = "2027";
     let lang = "si";
     let activeNum = null;
+    let pendingNum = null;
 
     const UI = {
       si: {
         title: "2027 පොරොන්දු වචනය",
-        sub: "අංකයක් තෝරා ඔබේ 2027 පොරොන්දු වචනය ලබාගන්න",
-        remaining: (n) => `ඉතිරි වචන: ${n} / 30`,
+        sub: "අංකයක් තෝරා ඔබේ නම ඇතුළත් කර පොරොන්දු වචනය ලබාගන්න",
+        remaining: (n) => `ඉතිරි වචන: ${n} / ${TOTAL_COUNT}`,
         pick: "තෝරන්න",
-        locked: "🔒 Selected",
+        lockedTag: "🔒 Selected",
+        defaultOwner: "Selected",
+        nameModalTitle: (n) => `අංකය #${n} තෝරන්න`,
+        namePrompt: "ඔබේ නම ඇතුළත් කරන්න (අංකය ඔබේ නමින් Lock වනු ඇත):",
+        namePlaceholder: "උදා: සදිෂ්",
+        nameRequired: "කරුණාකර ඔබේ නම ඇතුළත් කරන්න!",
+        cancel: "අවලංගු කරන්න",
+        confirm: "තහවුරු කරන්න",
         modalTitle: (n) => `පොරොන්දු වචනය #${n}`,
+        ownerBadge: (name) => `තෝරාගත්තේ: ${name}`,
         ok: "හරි",
         adminTitle: "Admin Panel",
         pinPrompt: "Admin PIN ඇතුළත් කරන්න:",
@@ -270,11 +326,19 @@
       },
       ta: {
         title: "2027 வாக்குத்தத்த வார்த்தை",
-        sub: "ஒரு எண்ணைத் தேர்ந்தெடுத்து உங்கள் 2027 வாக்குத்தத்தத்தைப் பெறுங்கள்",
-        remaining: (n) => `மீதமுள்ள வார்த்தைகள்: ${n} / 30`,
+        sub: "ஒரு எண்ணைத் தேர்ந்தெடுத்து உங்கள் பெயரை உள்ளிட்டு வாக்குத்தத்தத்தைப் பெறுங்கள்",
+        remaining: (n) => `மீதமுள்ள வார்த்தைகள்: ${n} / ${TOTAL_COUNT}`,
         pick: "தேர்வு செய்க",
-        locked: "🔒 Selected",
+        lockedTag: "🔒 Selected",
+        defaultOwner: "Selected",
+        nameModalTitle: (n) => `எண் #${n} தேர்வு`,
+        namePrompt: "உங்கள் பெயரை உள்ளிடவும் (எண் உங்கள் பெயரில் Lock ஆகும்):",
+        namePlaceholder: "உதா: சதிஷ்",
+        nameRequired: "தயவுசெய்து உங்கள் பெயரை உள்ளிடவும்!",
+        cancel: "ரத்து செய்",
+        confirm: "உறுதி செய்",
         modalTitle: (n) => `வாக்குத்தத்த வார்த்தை #${n}`,
+        ownerBadge: (name) => `தேர்ந்தெடுத்தவர்: ${name}`,
         ok: "சரி",
         adminTitle: "Admin Panel",
         pinPrompt: "Admin PIN உள்ளிடவும்:",
@@ -285,24 +349,220 @@
       }
     };
 
-    const PROMISES = Array.from({ length: 30 }, (_, idx) => {
-      const n = idx + 1;
-      return {
+    const PROMISES = [
+      {
         si: {
-          text: `2027 වසරේදී දෙවියන්වහන්සේගේ ආරක්ෂාව, ප්‍රඥාව සහ සමාදානය ඔබේ ජීවිතයටත් පවුලටත් අලුත් බලාපොරොත්තුවක් ලෙස ගෙන එනවා ඇත. සෑම පියවරකදීම උන්වහන්සේගේ මඟ පෙන්වීම ඔබ සමඟ පවතීවා. (පොරොන්දු #${n})`,
-          ref: `2027 ආශීර්වාද පණිවිඩය #${n}`
+          text: "2027 වසරේ සෑම උදෑසනකම දෙවියන්වහන්සේගේ ආශීර්වාදයත් රැකවරණයත් ඔබේ ජීවිතය වටා කඳවුරු බඳිනු ඇත. ඔබ යන එන සෑම මඟකදීම අනතුරු හා බිය දුරස් වී, ඔබේ නිවසට සැබෑ සමාදානයත් ගෞරවයත් උදා වනු ඇත. දුෂ්කර මොහොතකදී පවා ඔබේ හදවතේ බලාපොරොත්තුව නොනැසී පවතිනු ඇත.",
+          ref: "ආරක්ෂාව හා සමාදානය — 2027"
         },
         ta: {
-          text: `2027 ஆண்டில் கடவுளின் பாதுகாப்பும், ஞானமும், சமாதானமும் உங்கள் வாழ்விலும் குடும்பத்திலும் புதிய நம்பிக்கையாக விளங்கும். ஒவ்வொரு அடியிலும் அவரின் வழிநடத்துதல் உங்களோடு இருக்கும். (வாக்குத்தத்தம் #${n})`,
-          ref: `2027 ஆசீர்வாதச் செய்தி #${n}`
+          text: "2027 ஆண்டின் ஒவ்வொரு காலையிலும் கடவுளின் ஆசீர்வாதமும் பாதுகாப்பும் உங்கள் வாழ்வைச் சூழ்ந்து நிற்கும். நீங்கள் செல்லும் வழிகளிலெல்லாம் பயமும் இடரும் நீங்கி, உங்கள் இல்லத்தில் உண்மையான சமாதானமும் உயர்வும் மலரும். கடினமான தருணங்களிலும் உங்கள் நம்பிக்கை அழியாமல் நிலைத்திருக்கும்.",
+          ref: "பாதுகாப்பு & சமாதானம் — 2027"
         }
-      };
-    });
+      },
+      {
+        si: {
+          text: "පසුගිය කාලයේ ඔබ දුටු ප්‍රමාදයන් හා කඳුළු වෙනුවට, 2027 වසරේදී බලාපොරොත්තු පිරි අලුත් අනාගතයක් ඔබ ඉදිරියේ විවර වේ. ඔබේ යාච්ඤාවන්ට සවන් දෙන දෙවියන්වහන්සේ ඔබේ හෙට දවස ස්ථිර කරන සේක. අතීතයේ බරින් මිදී නව ජවයකින් ඉදිරියට යන්න.",
+          ref: "අලුත් අනාගතය — 2027"
+        },
+        ta: {
+          text: "கடந்த கால தாமதங்களுக்கும் கண்ணீருக்கும் பதிலாக, 2027 ஆண்டில் நம்பிக்கை நிறைந்த புதிய எதிர்காலம் உங்கள் முன் திறக்கும். உங்கள் ஜெபங்களைக் கேட்கும் கடவுள் உங்கள் நாளையை உறுதிப்படுத்துவார். கடந்த காலச் சுமைகளிலிருந்து விடுபட்டு புதிய உற்சாகத்துடன் முன்னேறுங்கள்.",
+          ref: "புதிய எதிர்காலம் — 2027"
+        }
+      },
+      {
+        si: {
+          text: "ඔබේම සීමිත ශක්තියෙන් නොව, ඔබ තුළ ක්‍රියා කරන අප්‍රමාණ බලයෙන් 2027 වසරේ සෑම අභියෝගයක්ම ජය ගැනීමට ඔබට හැකියාව ලැබේ. වෙහෙසට පත් වූ විට අලුත් පණක්ද, බිඳුණු විට නැවත නැඟිටීමේ ධෛර්යයද ඔබට ලැබෙනු ඇත. කිසිදු බාධාවක් ඔබේ ගමන නවත්වන්නේ නැත.",
+          ref: "අලුත් ශක්තිය — 2027"
+        },
+        ta: {
+          text: "உங்கள் வரையறுக்கப்பட்ட பலத்தால் அல்ல, உங்களுக்குள் செயல்படும் எல்லையற்ற வல்லமையால் 2027 ஆண்டின் சவால்களை வெல்வீர்கள். சோர்ந்திருக்கும்போது புதுப் பலனும், வீழும்போது மீண்டும் எழும் தைரியமும் உங்களுக்குக் கிடைக்கும். எந்தத் தடையும் உங்கள் பயணத்தைத் தடுக்காது.",
+          ref: "புதிய பலன் — 2027"
+        }
+      },
+      {
+        si: {
+          text: "කිසිදු තීරණයකදී ඔබ තනි නොවනු ඇත; 2027 වසරේ සෑම පියවරකදීම දෙවියන්වහන්සේගේ දකුණු අත ඔබ සමඟ සිටී. අඳුරු නිම්න හරහා යන විට පවා ඔබේ හදවතේ බිය පහව ගොස්, නිවැරදි මඟ පෙන්වීම ඔබට හමුවනු ඇත. ඔබේ සෙවණැල්ල මෙන් රැකවරණය ඔබ සමඟ පවතී.",
+          ref: "සදාකාලික සහභාගීත්වය — 2027"
+        },
+        ta: {
+          text: "எந்த முடிவிலும் நீங்கள் தனித்திருக்க மாட்டீர்கள்; 2027 ஆண்டின் ஒவ்வொரு அடியிலும் கடவுளின் கரம் உங்களுடன் இருக்கும். இருண்ட பாதைகளிலும் உங்கள் அச்சம் நீங்கி, சரியான வழிநடத்துதல் உங்களைத் தேடி வரும். நிழல் போல பாதுகாப்பு உங்களோடு நிலைத்திருக்கும்.",
+          ref: "இறைவனின் துணை — 2027"
+        }
+      },
+      {
+        si: {
+          text: "ඔබේ සැලසුම් හා මාර්ග දෙවියන්වහන්සේට භාර දෙන විට, 2027 වසරේදී අවුල් වූ දේවල් පිළිවෙළට සකස් වේ. ඔබේ යුක්තිය හා සත්‍යය එළියට පැමිණ, මිනිසුන් ඉදිරියේ ගෞරවනීය තැනක් ඔබට හිමි වනු ඇත. ඔබේ මහන්සියට සරිලන ප්‍රතිඵල ලැබෙනු ඇත.",
+          ref: "පිළිවෙළ හා ගෞරවය — 2027"
+        },
+        ta: {
+          text: "உங்கள் திட்டங்களையும் வழிகளையும் கடவுளிடம் ஒப்படைக்கும்போது, 2027 ஆண்டில் குழப்பங்கள் நீங்கி ஒழுங்கு உருவாகும். உங்கள் நேர்மையும் உண்மையும் வெளிப்பட்டு, சமூகத்தில் மதிப்புமிக்க இடம் உங்களுக்குக் கிடைக்கும். உங்கள் உழைப்பிற்குரிய பலன் நிச்சயம் வரும்.",
+          ref: "ஒழுங்கும் கௌரவமும் — 2027"
+        }
+      },
+      {
+        si: {
+          text: "2027 වසරේදී ඔබ මුහුණ දෙන සෑම සිදුවීමක්ම—තේරුම් ගත හැකි දේත්, නොහැකි දේත්—අවසානයේ ඔබේ යහපතටත් උසස්වීමටත් හේතු වනු ඇත. කිසිම ප්‍රමාදයක් ඔබේ නියම ආශීර්වාදය උදුරා ගන්නේ නැත. සියලු කාලයන් හසුරුවන දෙවියන්වහන්සේ ඔබේ පැත්තේ සිටිති.",
+          ref: "සියල්ල යහපතට — 2027"
+        },
+        ta: {
+          text: "2027 ஆண்டில் நீங்கள் சந்திக்கும் ஒவ்வொரு சூழ்நிலையும்—புரிந்தாலும் புரியாவிட்டாலும்—இறுதியில் உங்கள் நன்மைக்கும் உயர்வுக்கும் வழிவகுக்கும். எந்தத் தாமதமும் உங்கள் ஆசீர்வாதத்தைத் தடுக்காது. காலங்களை ஆளும் கடவுள் உங்கள் பக்கம் நிற்கிறார்.",
+          ref: "எல்லாம் நன்மைக்கே — 2027"
+        }
+      },
+      {
+        si: {
+          text: "2027 වසරේදී ඔබේ ජීවිතයේ කිසිදු අත්‍යවශ්‍ය දෙයකින් හිඟයක් නොවනු ඇත. කලබල ලෝකය මැද ඔබේ ආත්මය නිසල කරන, ප්‍රබෝධමත් කරන සැබෑ රැකවරණයක් ඔබට අත්විඳීමට ලැබේ. ඔබේ මේසය ආශීර්වාදයෙන් පිරී පවතිනු ඇත.",
+          ref: "සම්පූර්ණ රැකවරණය — 2027"
+        },
+        ta: {
+          text: "2027 ஆண்டில் உங்கள் வாழ்வின் எந்தத் தேவையிலும் குறைவு இருக்காது. பரபரப்பான உலகிற்கு நடுவே உங்கள் ஆன்மாவை அமைதிப்படுத்தி, புத்துணர்ச்சி தரும் உண்மையான பாதுகாப்பை உணர்வீர்கள். உங்கள் வாழ்வு ஆசீர்வாதங்களால் நிறைந்திருக்கும்.",
+          ref: "முழுமையான பராமரிப்பு — 2027"
+        }
+      },
+      {
+        si: {
+          text: "ඔබේ ජීවිතයේ ප්‍රමුඛතාවය සත්‍යය හා ධර්මිෂ්ඨකම වන විට, 2027 වසරේදී අනෙකුත් අවශ්‍යතා සියල්ල ස්වභාවිකවම සම්පූර්ණ වේ. හෙට දවස ගැන අනවශ්‍ය බරක් නොදරා, අද දවසේ ආශීර්වාදයෙන් ජීවත් වන්න. උන්වහන්සේගේ රාජ්‍යය ඔබේ ගමන සුරක්ෂිත කරයි.",
+          ref: "ප්‍රමුඛතාවයේ ආශීර්වාදය — 2027"
+        },
+        ta: {
+          text: "உங்கள் வாழ்வில் உண்மையும் நீதியும் முதன்மையாக இருக்கும்போது, 2027 ஆண்டில் மற்ற தேவைகள் அனைத்தும் தானாக நிறைவேறும். நாளைய கவலைகளைச் சுமக்காமல், இன்றைய ஆசீர்வாதத்தில் வாழுங்கள். அவரின் வழிநடத்துதல் உங்கள் பயணத்தைக் காக்கும்.",
+          ref: "முதன்மையின் ஆசீர்வாதம் — 2027"
+        }
+      },
+      {
+        si: {
+          text: "ලෝකය දෙන තාවකාලික සැනසීමට වඩා ගැඹුරු, ස්ථිර සමාදානයක් 2027 වසරේදී ඔබේ හදවතේ රඳනු ඇත. කුණාටු මැද වුවද ඔබේ සිත කැලඹෙන්නේ නැත; එම සාමය ඔබේ පවුලටද පැතිරෙනු ඇත. බිය වෙනුවට නිශ්චල විශ්වාසය ඔබ තුළ ගොඩනැඟේ.",
+          ref: "ගැඹුරු සමාදානය — 2027"
+        },
+        ta: {
+          text: "உலகம் தரும் தற்காலிக ஆறுதலை விட ஆழமான, நிலையான சமாதானம் 2027 ஆண்டில் உங்கள் இதயத்தில் நிலைத்திருக்கும். புயல்களுக்கு நடுவிலும் உங்கள் மனம் கலங்காது; அந்த அமைதி உங்கள் குடும்பத்திற்கும் பரவும். பயத்திற்குப் பதிலாக உறுதியான நம்பிக்கை வளரும்.",
+          ref: "ஆழமான சமாதானம் — 2027"
+        }
+      },
+      {
+        si: {
+          text: "බලා සිටීමේ කාලය අවසන් වී, 2027 වසරේදී ඔබ රාජාලියෙකු මෙන් ඉහළට නඟිනු ඇත. දිගු ගමන්වලදී වෙහෙස නොවී, නව ඉලක්ක කරා ස්ථිරව ඉදිරියට යාමේ ශක්තිය ඔබට ලැබෙනු ඇත. ඔබේ උත්සාහයන්ට නව උසස්වීම් හිමි වේ.",
+          ref: "උසස්වීමේ ගමන — 2027"
+        },
+        ta: {
+          text: "காத்திருப்பு முடிந்து, 2027 ஆண்டில் நீங்கள் கழுகு போல உயர எழும்புவீர்கள். நீண்ட பயணங்களிலும் சோர்வடையாமல், புதிய இலக்குகளை நோக்கி உறுதியாக முன்னேறும் பலம் உங்களுக்குக் கிடைக்கும். உங்கள் முயற்சிகளுக்கு புதிய உயர்வுகள் வரும்.",
+          ref: "உயர்வின் பயணம் — 2027"
+        }
+      },
+      {
+        si: {
+          text: "ඔබේම අනුමාන මත පමණක් රඳා නොසිට, 2027 වසරේ සෑම මාර්ගයකදීම දෙවියන්වහන්සේගේ ප්‍රඥාව සොයන්න. එවිට වැරදි තේරීම් වලින් ඔබ මිදී, සාර්ථකත්වය කරා යන සෘජු මාවත ඔබට පෙනෙනු ඇත. සෑම තීරණයකම පැහැදිලිකම ඔබට ලැබේ.",
+          ref: "දිව්‍ය ප්‍රඥාව — 2027"
+        },
+        ta: {
+          text: "உங்கள் சொந்த அனுமானங்களில் மட்டும் தங்காமல், 2027 ஆண்டின் ஒவ்வொரு வழியிலும் இறை ஞானத்தைத் தேடுங்கள். தவறான தேர்வுகளிலிருந்து விலகி, வெற்றிக்கான நேரான பாதை உங்களுக்குத் தெளிவாகும். ஒவ்வொரு முடிவிலும் தெளிவு கிடைக்கும்.",
+          ref: "தெய்வீக ஞானம் — 2027"
+        }
+      },
+      {
+        si: {
+          text: "ඔබේ දුර්වලතා හෝ අඩුපාඩු 2027 වසරේදී ඔබව නවත්වන්නේ නැත; එම තැන්වලදීම දෙවියන්වහන්සේගේ කරුණාව හා බලය පූර්ණ වේ. ඔබට නොහැකි යැයි සිතුණු දේවල් පවා අසිරිමත් ලෙස සිදු වනු ඇත. ඔබේ සීමාවන් ඉක්මවා යන ආශීර්වාදයක් ඔබ බලාපොරොත්තු විය හැක.",
+          ref: "පූර්ණ කරුණාව — 2027"
+        },
+        ta: {
+          text: "உங்கள் பலவீனங்களோ குறைகளோ 2027 ஆண்டில் உங்களைத் தடுக்காது; அந்த இடங்களிலேயே கடவுளின் கிருபையும் வல்லமையும் நிறைவாகும். முடியாது என்று நினைத்த காரியங்களும் அற்புதமாக நிறைவேறும். உங்கள் எல்லைகளைக் கடந்த ஆசீர்வாதம் உங்களைத் தேடி வரும்.",
+          ref: "நிறைவான கிருபை — 2027"
+        }
+      },
+      {
+        si: {
+          text: "2027 වසරේදී ප්‍රීතිය යනු තත්වයන් මත පමණක් රඳා පවතින දෙයක් නොව, ඔබේ ජීවිතයේ ස්ථිර උල්පතක් වනු ඇත. ඔබේ මෘදුකමත් කරුණාවත් අන් අයට ආශීර්වාදයක් වන අතර, ඔබේ මුහුණේ සිනහව නොනැසේ. කෘතඥතාව ඔබේ දෛනික ජීවිතය ආලෝකවත් කරයි.",
+          ref: "නොනැසෙන ප්‍රීතිය — 2027"
+        },
+        ta: {
+          text: "2027 ஆண்டில் மகிழ்ச்சி சூழ்நிலைகளைச் சார்ந்ததாக இல்லாமல், உங்கள் வாழ்வின் நிலையான ஊற்றாக இருக்கும். உங்கள் மென்மையும் அன்பும் பிறருக்கு ஆசீர்வாதமாக மாறி, உங்கள் புன்னகை நிலைத்திருக்கும். நன்றியுணர்வு உங்கள் அன்றாட வாழ்வை ஒளிரச் செய்யும்.",
+          ref: "நிலைத்த மகிழ்ச்சி — 2027"
+        }
+      },
+      {
+        si: {
+          text: "ඔබේ සියලු කනස්සලු ස්තුති දීම සමඟ භාර දෙන විට, මිනිස් බුද්ධියට පවා තේරුම් ගත නොහැකි සාමයක් ඔබේ සිත හා සිතුවිලි රකිනු ඇත. 2027 වසරේ නිදි නැති රාත්‍රීන් වෙනුවට සුවදායක විවේකයක් ඔබට ලැබේ. යාච්ඤාව තුළින් නව මඟ පෙන්වීම් ලැබේ.",
+          ref: "සිත් රකින සමාදානය — 2027"
+        },
+        ta: {
+          text: "உங்கள் கவலைகளை நன்றியுடன் ஒப்படைக்கும்போது, மனித அறிவுக்கு அப்பாற்பட்ட அமைதி உங்கள் மனதையும் எண்ணங்களையும் காக்கும். 2027 ஆண்டில் தூக்கமில்லாத இரவுகளுக்குப் பதிலாக நிம்மதியான ஓய்வு கிடைக்கும். ஜெபத்தின் வழியே புதிய வழிகாட்டுதல்கள் பிறக்கும்.",
+          ref: "மனதைக் காக்கும் அமைதி — 2027"
+        }
+      },
+      {
+        si: {
+          text: "අඳුරු හෝ අවිනිශ්චිත අවස්ථාවලදී පවා 2027 වසරේදී සැබෑ ආලෝකය ඔබේ ගමන් මඟ හෙළි කරයි. සැඟවුණු අවස්ථා හා නිවැරදි මිනිසුන් ඔබේ ජීවිතයට ළං වී, ඉදිරි ගමන වේගවත් කරනු ඇත. ඔබේ කීර්තිය හා සත්‍යය බබළනු ඇත.",
+          ref: "ආලෝකයේ මඟ — 2027"
+        },
+        ta: {
+          text: "இருண்ட அல்லது நிச்சயமற்ற நேரங்களிலும் 2027 ஆண்டில் உண்மையான ஒளி உங்கள் பாதையை வெளிச்சமாக்கும். மறைந்திருந்த வாய்ப்புகளும் சரியான மனிதர்களும் உங்கள் வாழ்வில் இணைந்து முன்னேற்றத்தை வேகப்படுத்தும். உங்கள் உண்மையும் நற்பெயரும் பிரகாசிக்கும்.",
+          ref: "ஒளியின் பாதை — 2027"
+        }
+      },
+      {
+        si: {
+          text: "ඔබේ වචන හා ක්‍රියා 2027 වසරේදී නිෂ්ඵල නොවනු ඇත; ඔබ වපුරන යහපත් දේවල් නියම කාලයට ඵල දරයි. ඔබේ අත්වල ක්‍රියාවන්ට ස්වර්ගීය ආශීර්වාදය එක්වී, ස්ථිර සාර්ථකත්වයක් ඔබට හිමි වේ. අතීතයේ කළ කැපකිරීම්වලට ත්‍යාග ලැබේ.",
+          ref: "ඵලදායී වසර — 2027"
+        },
+        ta: {
+          text: "2027 ஆண்டில் உங்கள் வார்த்தைகளும் செயல்களும் வீணாகாது; நீங்கள் விதைக்கும் நன்மைகள் தகுந்த காலத்தில் பலன் தரும். உங்கள் கைகளின் உழைப்பில் ஆசீர்வாதம் சேர்ந்து, நிலையான வெற்றி கிடைக்கும். கடந்த தியாகங்களுக்கு உரிய பலன் சேரும்.",
+          ref: "பலன் தரும் ஆண்டு — 2027"
+        }
+      },
+      {
+        si: {
+          text: "මනුෂ්‍යයන්ට වසා තිබුණු දොරටු 2027 වසරේදී අසිරිමත් ලෙස විවෘත වේ. කිසිම බාධාවකට ඔබේ අරමුණ නැවැත්විය නොහැක; ඔබේ පවුලේ ආර්ථික හා ජීවන මාවත් නව දිශාවකට හැරෙනු ඇත. නව අවස්ථා ඔබේ දොරකඩටම පැමිණේ.",
+          ref: "විවෘත වන දොරටු — 2027"
+        },
+        ta: {
+          text: "மனிதர்களால் மூடப்பட்ட கதவுகள் 2027 ஆண்டில் அதிசயமாகத் திறக்கும். எந்தத் தடையும் உங்கள் நோக்கத்தைத் தடுக்க முடியாது; உங்கள் குடும்பத்தின் வாழ்வும் வளமும் புதிய திசையில் திரும்பும். புதிய வாய்ப்புகள் உங்களைத் தேடி வரும்.",
+          ref: "திறக்கும் கதவுகள் — 2027"
+        }
+      },
+      {
+        si: {
+          text: "පුරාණ අසාර්ථකත්වයන් හා මතකයන් පසුපස තබා, 2027 වසරේදී සම්පූර්ණයෙන්ම අලුත් ආරම්භයක් ඔබට හිමි වේ. කාන්තාරයක් වැනි වියළි කාලවලදී පවා ජීවන ගංගා ගලා එන ආකාරය ඔබ දකිනු ඇත. සෑම අලුත් දවසක්ම නව බලාපොරොත්තුවකි.",
+          ref: "අලුත් ආරම්භය — 2027"
+        },
+        ta: {
+          text: "பழைய தோல்விகளையும் சுமைகளையும் பின்னால் வைத்து, 2027 ஆண்டில் முற்றிலும் புதிய தொடக்கம் உங்களுக்குக் கிடைக்கும். வறண்ட காலங்களிலும் ஜீவ நதிகள் பாய்வதைக் காண்பீர்கள். ஒவ்வொரு புதிய நாளும் புதிய நம்பிக்கையைத் தரும்.",
+          ref: "புதிய தொடக்கம் — 2027"
+        }
+      },
+      {
+        si: {
+          text: "2027 වසරේදී ඔබේ ආත්මය, සෞඛ්‍යය සහ පවුලේ සබඳතා සමෘධිමත්ව වර්ධනය වේවා. කිසිදු බෙදීමකට හෝ අසමඟියකට ඉඩ නොතබා, ප්‍රේමය හා ගෞරවය ඔබේ නිවසේ ස්ථිරව පවතීවා. සැබෑ සෞඛ්‍යය හා ශක්තිය ඔබේ දිනචර්යාවේ කොටසක් වේ.",
+          ref: "සෞඛ්‍යය හා සමෘධිය — 2027"
+        },
+        ta: {
+          text: "2027 ஆண்டில் உங்கள் ஆன்மாவும், ஆரோக்கியமும், குடும்ப உறவுகளும் செழிப்பாக வளரட்டும். எந்தப் பிரிவினைக்கும் இடமளிக்காமல், அன்பும் மரியாதையும் உங்கள் இல்லத்தில் நிலைத்திருக்கட்டும். உண்மையான ஆரோக்கியமும் பலமும் உங்கள் வாழ்வில் தங்கும்.",
+          ref: "ஆரோக்கியம் & செழிப்பு — 2027"
+        }
+      },
+      {
+        si: {
+          text: "අවසානය දක්වාම ඔබ හැර නොයන, ඔබ අත් නොහරින ස්ථිර පොරොන්දුවක් 2027 වසර පුරා ඔබ සමඟ ගමන් කරයි. කුමන වෙනස්කම් පැමිණියත්, දෙවියන්වහන්සේගේ ප්‍රේමයෙන් ඔබව වෙන් කළ නොහැක. විශ්වාසයෙන් යුතුව නව වසරට පිය තබන්න.",
+          ref: "ස්ථිර පොරොන්දුව — 2027"
+        },
+        ta: {
+          text: "முடிவுவரை உங்களை விட்டு விலகாத, கைவிடாத உறுதியான வாக்குத்தத்தம் 2027 ஆண்டு முழுவதும் உங்களுடன் பயணிக்கும். எந்த மாற்றங்கள் வந்தாலும், இறைவனின் அன்பிலிருந்து உங்களைப் பிரிக்க முடியாது. நம்பிக்கையுடன் புதிய ஆண்டில் அடியெடுத்து வையுங்கள்.",
+          ref: "உறுதியான வாக்குத்தத்தம் — 2027"
+        }
+      }
+    ];
 
     let locked = {};
     const gridEl = document.getElementById("grid");
     const dotEl = document.getElementById("syncDot");
     const remEl = document.getElementById("remainingText");
+
+    function getLockEntry(num) {
+      const val = locked[String(num)];
+      if (!val) return null;
+      if (typeof val === "object" && val.name) return { name: String(val.name) };
+      return { name: UI[lang].defaultOwner };
+    }
 
     function applyLanguage() {
       const t = UI[lang];
@@ -310,6 +570,10 @@
       document.title = t.title;
       document.getElementById("pageTitle").textContent = t.title;
       document.getElementById("pageSub").textContent = t.sub;
+      document.getElementById("namePrompt").textContent = t.namePrompt;
+      document.getElementById("nameInput").placeholder = t.namePlaceholder;
+      document.getElementById("cancelNameBtn").textContent = t.cancel;
+      document.getElementById("confirmNameBtn").textContent = t.confirm;
       document.getElementById("closePromiseBtn").textContent = t.ok;
       document.getElementById("adminTitle").textContent = t.adminTitle;
       document.getElementById("pinPrompt").textContent = t.pinPrompt;
@@ -320,9 +584,14 @@
       document.getElementById("langSi").classList.toggle("active", lang === "si");
       document.getElementById("langTa").classList.toggle("active", lang === "ta");
 
+      if (pendingNum !== null) {
+        document.getElementById("nameModalTitle").textContent = t.nameModalTitle(pendingNum);
+      }
       if (activeNum !== null) {
         const item = PROMISES[activeNum - 1][lang];
+        const entry = getLockEntry(activeNum);
         document.getElementById("modalTitle").textContent = t.modalTitle(activeNum);
+        document.getElementById("modalOwner").textContent = t.ownerBadge(entry ? entry.name : t.defaultOwner);
         document.getElementById("modalVerse").textContent = `“${item.text}”`;
         document.getElementById("modalRef").textContent = `— ${item.ref}`;
       }
@@ -338,20 +607,33 @@
       gridEl.innerHTML = "";
       let lockedCount = 0;
 
-      for (let i = 1; i <= 30; i++) {
-        const isLocked = Boolean(locked[String(i)]);
+      for (let i = 1; i <= TOTAL_COUNT; i++) {
+        const entry = getLockEntry(i);
+        const isLocked = Boolean(entry);
         if (isLocked) lockedCount++;
 
         const btn = document.createElement("button");
         btn.className = "tile" + (isLocked ? " locked" : "");
         btn.disabled = isLocked;
-        btn.innerHTML = `<span class="num">${i}</span><span class="tag">${isLocked ? t.locked : t.pick}</span>`;
-        btn.addEventListener("click", () => selectPromise(i));
+        const topName = isLocked ? `🔒 ${entry.name}` : "";
+        const tagText = isLocked ? t.lockedTag : t.pick;
+        btn.innerHTML = `<span class="owner-top">${topName}</span><span class="num">${i}</span><span class="tag">${tagText}</span>`;
+        btn.addEventListener("click", () => openNameModal(i));
         gridEl.appendChild(btn);
       }
 
-      remEl.textContent = t.remaining(30 - lockedCount);
+      remEl.textContent = t.remaining(TOTAL_COUNT - lockedCount);
       renderUnlockList();
+    }
+
+    function openNameModal(num) {
+      if (getLockEntry(num)) return;
+      pendingNum = num;
+      const t = UI[lang];
+      document.getElementById("nameModalTitle").textContent = t.nameModalTitle(num);
+      document.getElementById("nameInput").value = "";
+      document.getElementById("nameModal").classList.add("open");
+      setTimeout(() => document.getElementById("nameInput").focus(), 50);
     }
 
     async function fetchState() {
@@ -367,15 +649,17 @@
       }
     }
 
-    async function selectPromise(num) {
-      if (locked[String(num)]) return;
-      locked[String(num)] = true;
+    async function confirmSelection(num, name) {
+      if (getLockEntry(num)) return;
+      const payload = { name, lang, at: Date.now() };
+      locked[String(num)] = payload;
       activeNum = num;
       renderGrid();
 
       const t = UI[lang];
       const item = PROMISES[num - 1][lang];
       document.getElementById("modalTitle").textContent = t.modalTitle(num);
+      document.getElementById("modalOwner").textContent = t.ownerBadge(name);
       document.getElementById("modalVerse").textContent = `“${item.text}”`;
       document.getElementById("modalRef").textContent = `— ${item.ref}`;
       document.getElementById("promiseModal").classList.add("open");
@@ -384,7 +668,7 @@
         await fetch(`${DB_URL.replace(".json", "")}/locked/${num}.json`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(true)
+          body: JSON.stringify(payload)
         });
         setSyncStatus(true);
       } catch (e) {
@@ -395,11 +679,15 @@
     function renderUnlockList() {
       const list = document.getElementById("unlockList");
       list.innerHTML = "";
-      for (let i = 1; i <= 30; i++) {
-        const isLocked = Boolean(locked[String(i)]);
+      for (let i = 1; i <= TOTAL_COUNT; i++) {
+        const entry = getLockEntry(i);
+        const isLocked = Boolean(entry);
         const b = document.createElement("button");
-        b.textContent = isLocked ? `🔒 ${i}` : `${i}`;
-        if (isLocked) b.classList.add("is-locked");
+        b.textContent = isLocked ? `🔒 ${i} ${entry.name}` : `${i}`;
+        if (isLocked) {
+          b.classList.add("is-locked");
+          b.title = `Unlock #${i} (${entry.name})`;
+        }
         b.addEventListener("click", async () => {
           delete locked[String(i)];
           renderGrid();
@@ -413,6 +701,23 @@
         list.appendChild(b);
       }
     }
+
+    document.getElementById("confirmNameBtn").addEventListener("click", () => {
+      const name = document.getElementById("nameInput").value.trim();
+      if (!name) {
+        alert(UI[lang].nameRequired);
+        return;
+      }
+      const num = pendingNum;
+      pendingNum = null;
+      document.getElementById("nameModal").classList.remove("open");
+      confirmSelection(num, name);
+    });
+
+    document.getElementById("cancelNameBtn").addEventListener("click", () => {
+      pendingNum = null;
+      document.getElementById("nameModal").classList.remove("open");
+    });
 
     document.getElementById("langSi").addEventListener("click", () => { lang = "si"; applyLanguage(); });
     document.getElementById("langTa").addEventListener("click", () => { lang = "ta"; applyLanguage(); });
