@@ -6,80 +6,277 @@
   <title>පොරොන්දු වචනය</title>
   <style>
     :root {
-      --bg: #0f172a; --card: #1e293b; --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.16); --text: #f8fafc;
-      --muted: #94a3b8; --locked: #334155; --ok: #22c55e; --err: #ef4444;
+      --paper-top: #f6ead4;
+      --paper-mid: #ebd7b5;
+      --paper-bot: #d9be94;
+      --ink: #3b1d14;
+      --crimson: #8b1e1e;
+      --gold: #9a6b1f;
+      --muted: #6e5342;
+      --ok: #2e7d32;
+      --err: #c62828;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; font-family: system-ui, -apple-system, "Noto Sans Sinhala", "Noto Sans Tamil", sans-serif;
-      background: radial-gradient(circle at top, #1e293b, var(--bg) 65%);
-      color: var(--text); min-height: 100vh; padding: 20px 16px 88px;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Sinhala", "Noto Sans Tamil", serif;
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 20px 14px 92px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.55), transparent 55%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(120, 82, 45, 0.03) 0px,
+          rgba(120, 82, 45, 0.03) 2px,
+          transparent 2px,
+          transparent 7px
+        ),
+        linear-gradient(180deg, var(--paper-top), var(--paper-mid) 52%, var(--paper-bot));
     }
-    .wrap { max-width: 920px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 22px; }
-    h1 { margin: 0 0 6px; font-size: clamp(1.55rem, 4vw, 2.2rem); color: #fde68a; }
-    .sub { color: var(--muted); margin: 0 0 14px; font-size: 0.95rem; }
+    .wrap { max-width: 900px; margin: 0 auto; }
+
+    .hero { text-align: center; margin-bottom: 22px; }
+    .cross-art {
+      width: 190px;
+      height: 145px;
+      margin: 0 auto 6px;
+      filter: drop-shadow(0 8px 12px rgba(59, 29, 20, 0.22));
+    }
+    h1 {
+      margin: 2px 0 6px;
+      font-size: clamp(1.55rem, 4vw, 2.25rem);
+      color: var(--crimson);
+    }
+    .sub {
+      margin: 0 auto 14px;
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
     .lang-bar {
-      display: inline-flex; gap: 6px; background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(255,255,255,0.14); padding: 4px; border-radius: 999px; margin-bottom: 12px;
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(255, 250, 240, 0.75);
+      border: 1px solid rgba(139, 30, 30, 0.28);
+      padding: 4px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
     .lang-btn {
-      border: 0; background: transparent; color: var(--muted);
-      padding: 6px 14px; border-radius: 999px; font-weight: 700; cursor: pointer;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .lang-btn.active { background: var(--accent); color: #0f172a; }
+    .lang-btn.active { background: var(--crimson); color: #fff7eb; }
     .status-bar {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255,255,255,0.12);
-      padding: 8px 14px; border-radius: 999px; font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255, 250, 240, 0.78);
+      border: 1px solid rgba(154, 107, 31, 0.35);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
     }
     .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--err); }
     .dot.ok { background: var(--ok); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
-    button.tile {
-      border: 1px solid rgba(255,255,255,0.14); background: var(--card); color: var(--text);
-      border-radius: 14px; padding: 13px 8px; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 10px;
     }
-    button.tile:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent); background: var(--accent-soft); }
-    button.tile .owner-top { font-size: 0.74rem; font-weight: 700; color: #fde68a; min-height: 1.05em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    button.tile .num { font-size: 1.4rem; font-weight: 700; color: #fde68a; }
-    button.tile .tag { font-size: 0.72rem; color: var(--muted); }
-    button.tile.locked { background: var(--locked); opacity: 0.88; cursor: not-allowed; }
-    button.tile.locked .tag { color: #fca5a5; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    button.tile {
+      border: 1px solid rgba(139, 30, 30, 0.26);
+      background: rgba(255, 251, 243, 0.82);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      box-shadow: 0 5px 14px rgba(74, 42, 20, 0.12);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    button.tile:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--crimson);
+      box-shadow: 0 9px 18px rgba(139, 30, 30, 0.2);
+    }
+    button.tile .owner-top {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--crimson);
+      min-height: 1.05em;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    button.tile .num { font-size: 1.45rem; font-weight: 800; color: var(--ink); }
+    button.tile .tag { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    button.tile.locked {
+      background: rgba(185, 162, 132, 0.65);
+      border-color: rgba(90, 56, 36, 0.35);
+      cursor: not-allowed;
+    }
+    button.tile.locked .num { color: #5c4334; }
+    button.tile.locked .tag { color: var(--crimson); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 17, 10, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
     .modal-backdrop.open { display: flex; }
-    .modal { width: 100%; max-width: 620px; max-height: 85vh; overflow-y: auto; background: #0f172a; border: 1px solid rgba(245,158,11,0.45); border-radius: 18px; padding: 24px; }
-    .modal h2 { margin: 0 0 10px; color: #fde68a; }
-    .owner-badge { display: inline-block; background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.4); color: #fde68a; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; margin-bottom: 6px; }
-    .verse { font-size: 1.15rem; line-height: 2.05; margin: 12px 0; white-space: pre-line; }
-    .ref { color: var(--accent); font-weight: 600; margin-bottom: 20px; }
-    .btn { border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
-    .btn-primary { background: var(--accent); color: #0f172a; }
-    .btn-ghost { background: #334155; color: var(--text); }
-    .btn-danger { background: #dc2626; color: #fff; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-    .admin-fab { position: fixed; right: 16px; bottom: 16px; z-index: 40; background: #1e293b; color: #fde68a; border: 1px solid rgba(245,158,11,0.5); border-radius: 999px; padding: 11px 16px; font-weight: 700; cursor: pointer; }
-    input[type="text"], input[type="password"] { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #475569; background: #1e293b; color: #fff; font-size: 1rem; margin: 10px 0 14px; }
-    .unlock-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0 16px; }
-    .unlock-list button { padding: 8px 4px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; cursor: pointer; font-size: 0.78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .unlock-list button.is-locked { border-color: #f59e0b; color: #fde68a; }
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #fbf2e2, #ead5b3);
+      color: var(--ink);
+      border: 2px solid rgba(139, 30, 30, 0.45);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: 0 24px 60px rgba(25, 12, 6, 0.5);
+      text-align: center;
+    }
+    .modal h2 { margin: 0 0 10px; color: var(--crimson); font-size: 1.3rem; }
+    .owner-badge {
+      display: inline-block;
+      background: rgba(139, 30, 30, 0.12);
+      border: 1px solid rgba(139, 30, 30, 0.35);
+      color: var(--crimson);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .verse-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--crimson);
+      margin: 10px 0 6px;
+    }
+    .verse {
+      font-size: 1.15rem;
+      line-height: 1.95;
+      margin: 8px 0 10px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .ref { color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+    .amen { font-size: 1.3rem; font-weight: 800; color: var(--crimson); margin: 4px 0 18px; }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--crimson); color: #fff7eb; }
+    .btn-ghost { background: #d6c0a1; color: var(--ink); }
+    .btn-danger { background: #991b1b; color: #fff; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+    .admin-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 40;
+      background: #fbf2e2;
+      color: var(--crimson);
+      border: 1.5px solid rgba(139, 30, 30, 0.45);
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(59, 29, 20, 0.25);
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(139, 30, 30, 0.35);
+      background: #fffaf0;
+      color: var(--ink);
+      font-size: 1rem;
+      margin: 10px 0 14px;
+    }
+    .unlock-list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin: 12px 0 16px;
+    }
+    .unlock-list button {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(139, 30, 30, 0.3);
+      background: #fffaf0;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 0.76rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .unlock-list button.is-locked {
+      background: #f5d0c5;
+      border-color: var(--crimson);
+      color: var(--crimson);
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
+    <header class="hero">
+      <svg class="cross-art" viewBox="0 0 220 170" aria-hidden="true">
+        <rect x="101" y="8" width="18" height="122" rx="3" fill="#6d3b26" />
+        <rect x="66" y="42" width="88" height="16" rx="3" fill="#7c442c" />
+        <path d="M84 36 C96 62, 86 96, 78 122 L95 122 C101 98, 107 74, 112 58 C117 78, 123 102, 134 122 L152 122 C142 96, 134 66, 138 36 L124 36 C121 52, 117 62, 112 62 C106 62, 102 50, 99 36 Z" fill="#b8333a" />
+        <ellipse cx="64" cy="128" rx="22" ry="10" transform="rotate(-18 64 128)" fill="#5c7d3b" />
+        <ellipse cx="156" cy="128" rx="22" ry="10" transform="rotate(18 156 128)" fill="#5c7d3b" />
+        <ellipse cx="110" cy="138" rx="26" ry="10" fill="#4f6f31" />
+        <circle cx="72" cy="118" r="24" fill="#f4b41a" />
+        <circle cx="72" cy="118" r="11" fill="#4a2816" />
+        <circle cx="148" cy="118" r="24" fill="#f4b41a" />
+        <circle cx="148" cy="118" r="11" fill="#4a2816" />
+        <circle cx="110" cy="124" r="30" fill="#f9c729" />
+        <circle cx="110" cy="124" r="14" fill="#3f2112" />
+      </svg>
+
       <h1 id="pageTitle">පොරොන්දු වචනය</h1>
       <p class="sub" id="pageSub">අංකයක් තෝරා ඔබේ නම ඇතුළත් කර පොරොන්දු වචනය ලබාගන්න</p>
+
       <div class="lang-bar">
         <button class="lang-btn active" id="langSi" type="button">සිංහල</button>
         <button class="lang-btn" id="langTa" type="button">தமிழ்</button>
       </div>
       <br />
-      <div class="status-bar"><span class="dot" id="syncDot"></span><span id="remainingText">ඉතිරි වචන: 30 / 30</span></div>
+      <div class="status-bar">
+        <span class="dot" id="syncDot"></span>
+        <span id="remainingText">ඉතිරි වචන: 30 / 30</span>
+      </div>
     </header>
+
     <main class="grid" id="grid"></main>
   </div>
 
@@ -101,8 +298,10 @@
     <div class="modal">
       <h2 id="modalTitle">පොරොන්දු වචනය</h2>
       <div class="owner-badge" id="modalOwner"></div>
+      <div class="verse-heading" id="modalHeading"></div>
       <p class="verse" id="modalVerse"></p>
       <div class="ref" id="modalRef"></div>
+      <div class="amen" id="modalAmen">ආමේන්!</div>
       <div class="row"><button class="btn btn-primary" id="closePromiseBtn">හරි</button></div>
     </div>
   </div>
@@ -146,7 +345,7 @@
         namePh: "උදා: සදිෂ්", nameReq: "කරුණාකර නම ඇතුළත් කරන්න!",
         cancel: "අවලංගු කරන්න", confirm: "තහවුරු කරන්න",
         modalTitle: (n) => `පොරොන්දු වචනය #${n}`,
-        owner: (name) => `තෝරාගත්තේ: ${name}`, ok: "හරි",
+        owner: (name) => `තෝරාගත්තේ: ${name}`, amen: "ආමේන්!", ok: "හරි",
         adminTitle: "Admin Panel", pinPrompt: "Admin PIN ඇතුළත් කරන්න:",
         unlockPrompt: "Locked අංකයක් click කර Unlock කරන්න:",
         close: "වසන්න", enter: "ඇතුළු වන්න", wrongPin: "PIN වැරදියි!"
@@ -161,7 +360,7 @@
         namePh: "உதா: சதிஷ்", nameReq: "தயவுசெய்து உங்கள் பெயரை உள்ளிடவும்!",
         cancel: "ரத்து செய்", confirm: "உறுதி செய்",
         modalTitle: (n) => `வாக்குத்தத்த வார்த்தை #${n}`,
-        owner: (name) => `தேர்ந்தெடுத்தவர்: ${name}`, ok: "சரி",
+        owner: (name) => `தேர்ந்தெடுத்தவர்: ${name}`, amen: "ஆமென்!", ok: "சரி",
         adminTitle: "Admin Panel", pinPrompt: "Admin PIN உள்ளிடவும்:",
         unlockPrompt: "Locked எண்ணை அழுத்தி Unlock செய்யவும்:",
         close: "மூடு", enter: "உள்ளே செல்க", wrongPin: "PIN தவறானது!"
@@ -169,36 +368,36 @@
     };
 
     const PROMISES = [
-      { si: { ref: "ගණන් කථාව 6:24–26", text: "ආශීර්වාදය, රැකවරණය, කරුණාව සහ සමාදානය ඔබේ ජීවිතයත් පවුලත් වටා පවුරක් මෙන් රැඳේවා." }, ta: { ref: "எண்ணாகமம் 6:24–26", text: "ஆசீர்வாதம், பாதுகாப்பு, கிருபை, சமாதானம் உங்கள் வாழ்விலும் குடும்பத்திலும் நிலைத்திருக்கட்டும்." } },
-      { si: { ref: "යෙරෙමියා 29:11", text: "නපුරට නොව යහපතටත්, බලාපොරොත්තු පිරි අනාගතයකටත් ඇති සැලැස්ම පියවරෙන් පියවර ඉෂ්ට වේ." }, ta: { ref: "எரேமியா 29:11", text: "தீமைக்கல்ல நன்மைக்கும், நம்பிக்கை நிறைந்த எதிர்காலத்திற்குமான திட்டம் படிப்படியாக நிறைவேறும்." } },
-      { si: { ref: "පිලිප්පි 4:13", text: "ඔබේම සීමා ඉක්මවා ශක්තිය දෙන තැනැත්තාගේ බලයෙන් සියලු අභියෝග හා වගකීම් ජය ගැනීමට ධෛර්යය ලැබේ." }, ta: { ref: "பிலிப்பியர் 4:13", text: "உங்கள் எல்லைகளைக் கடந்து பலன் தருகிறவரின் வல்லமையால் சவால்களையும் பொறுப்புகளையும் வெல்லும் தைரியம் கிடைக்கும்." } },
-      { si: { ref: "යෙසායා 41:10", text: "බිය නොවන්න—දෙවියන්වහන්සේ ඔබ සමඟ සිටිමින් ශක්තිමත් කර, උපකාර කර, දකුණු අතින් අල්ලා ගෙන රැක ගනී." }, ta: { ref: "ஏசாயா 41:10", text: "பயப்படாதீர்கள்—கடவுள் உங்களோடு இருந்து பலப்படுத்தி, உதவி செய்து, வலது கரத்தால் தாங்கி காப்பார்." } },
-      { si: { ref: "ගීතාවලිය 37:5", text: "ඔබේ මාර්ගය භාර දී විශ්වාස කරන විට, සැඟවුණු යහපත හා යුක්තිය එළිදරව් වී ඔබේ ක්‍රියා ස්ථිර වේ." }, ta: { ref: "சங்கீதம் 37:5", text: "உங்கள் வழியை ஒப்படைத்து நம்பும்போது, நன்மையும் நீதியும் வெளிப்பட்டு உங்கள் செயல்கள் உறுதியாகும்." } },
-      { si: { ref: "රෝම 8:28", text: "දෙවියන්වහන්සේට ප්‍රේම කරන අයගේ ජීවිතයේ සෑම සිදුවීමක්ම—ප්‍රමාදයන් පවා—අවසානයේ යහපත පිණිස එකට ක්‍රියා කරයි." }, ta: { ref: "ரோமர் 8:28", text: "கடவுளுக்கு அன்புகூருவோரின் வாழ்வில் ஒவ்வொரு நிகழ்வும்—தாமதங்களும்—இறுதியில் நன்மைக்கேதுவாகச் செயல்படும்." } },
-      { si: { ref: "ගීතාවලිය 23:1–2", text: "එඬේරාගේ රැකවරණයෙන් කිසිදු හිඟයකින් තොරව නිසල දිය ළඟට ගෙන ගොස්, ඔබේ ප්‍රාණය ප්‍රබෝධ කරයි." }, ta: { ref: "சங்கீதம் 23:1–2", text: "மேய்ப்பரின் பராமரிப்பால் குறைவுமின்றி அமர்ந்த தண்ணீரிடம் நடத்தி, உங்கள் ஆன்மாவைத் தேற்றுவார்." } },
-      { si: { ref: "මතෙව් 6:33", text: "රාජ්‍යයත් ධර්මිෂ්ඨකමත් මුල් තැනට තබන විට අවශ්‍ය සියල්ල නිසි කාලයට එකතු වී, හෙට ගැන බර අඩු වේ." }, ta: { ref: "மத்தேயு 6:33", text: "ராஜ்யத்தையும் நீதியையும் முதலில் தேடும்போது தேவையானவை தகுந்த காலத்தில் சேர்ந்து, நாளைய கவலை குறையும்." } },
-      { si: { ref: "යොහන් 14:27", text: "ලෝකය දෙන තාවකාලික සැනසීමට වඩා ගැඹුරු, සිත් කැලඹීම දුරු කරන සැබෑ සමාදානයක් ඔබේ නිවසේ රඳයි." }, ta: { ref: "யோவான் 14:27", text: "உலகம் தரும் தற்காலிக ஆறுதலை விட ஆழமான, கலக்கத்தை நீக்கும் உண்மையான சமாதானம் உங்கள் இல்லத்தில் தங்கும்." } },
-      { si: { ref: "යෙසායා 40:31", text: "බලා සිටින්නන්ට අලුත් ශක්තිය ලැබී, වෙහෙස නොවී රාජාලියෙකු මෙන් ඉහළට නැඟීමේ ආශීර්වාදය හිමි වේ." }, ta: { ref: "ஏசாயா 40:31", text: "காத்திருப்போர் புதுப் பலனடைந்து, சோர்வின்றி கழுகு போல உயர எழும்பும் ஆசீர்வாதம் கிடைக்கும்." } },
-      { si: { ref: "හිතෝපදේශ 3:5", text: "සම්පූර්ණ හදවතින් විශ්වාස කර, තම බුද්ධියට පමණක් සීමා නොවන විට තීරණවල මාවත් සමතලා වේ." }, ta: { ref: "நீதிமொழிகள் 3:5", text: "முழு இருதயத்தோடு நம்பி, சுயபுத்தியை மட்டும் சாராமல் இருக்கும்போது முடிவுகளின் பாதைகள் செவ்வையாகும்." } },
-      { si: { ref: "2 කොරින්ති 12:9", text: "දුර්වලකම් හා අඩුපාඩු මැද පවා කරුණාව ප්‍රමාණවත් වී, එම තැන්වලදීම දෙවියන්වහන්සේගේ බලය සම්පූර්ණ වේ." }, ta: { ref: "2 கொரிந்தியர் 12:9", text: "பலவீனங்களுக்கும் குறைகளுக்கும் நடுவிலும் கிருபை போதுமானதாக இருந்து, அந்த இடங்களிலேயே வல்லமை பூரணமாகும்." } },
-      { si: { ref: "පිලිප්පි 4:4", text: "සෑම කලම ප්‍රීති වීමටත්, මෘදුකම හා කරුණාව අවට සිටින අයට බෙදා දීමටත් ආරාධනය." }, ta: { ref: "பிலிப்பியர் 4:4", text: "எப்போதும் மகிழ்ச்சியாயிருந்து, சாந்தகுணத்தையும் அன்பையும் சுற்றியுள்ளோருக்குப் பகிர்ந்து தரும் அழைப்பு." } },
-      { si: { ref: "ගීතාවලිය 23:6", text: "ජීවිතයේ සියලු දිනවලදී යහපත්කම හා කරුණාව පසුපස එන විශ්වාසය; කිසිම අඳුරු කාලයකදී ඔබ තනි නොවේ." }, ta: { ref: "சங்கீதம் 23:6", text: "வாழ்வின் எல்லா நாட்களிலும் நன்மையும் கிருபையும் தொடரும் நம்பிக்கை; இருண்ட நேரங்களிலும் நீங்கள் தனித்திருக்க மாட்டீர்கள்." } },
-      { si: { ref: "පිලිප්පි 4:6", text: "ස්තුති දීම සමඟ යාච්ඤා කරන විට, සියලු බුද්ධිය ඉක්මවා යන සාමය ඔබේ සිත හා සිතුවිලි රකී." }, ta: { ref: "பிலிப்பியர் 4:6", text: "நன்றியுடன் ஜெபிக்கும்போது, எல்லாப் புத்திக்கும் மேலான சமாதானம் உங்கள் மனதையும் எண்ணங்களையும் காக்கும்." } },
-      { si: { ref: "යොහන් 1:5", text: "අඳුරේ බබළන සැබෑ ආලෝකය ගමන් මඟේ සෑම හැරවුමකදීම නිවැරදි මඟ පෙන්වයි." }, ta: { ref: "யோவான் 1:5", text: "இருளில் பிரகாசிக்கும் மெய்யான ஒளி பயணத்தின் ஒவ்வொரு திருப்பத்திலும் சரியான வழி காட்டும்." } },
-      { si: { ref: "යාකොබ් 1:5", text: "ප්‍රඥාව අඩු විට කිසි සැකයකින් තොරව ඇදහිල්ලෙන් ඉල්ලන අයට නොමසුරුව ප්‍රඥාව ලැබෙන පොරොන්දුව." }, ta: { ref: "யாக்கோபு 1:5", text: "ஞானம் குறைவுபடும்போது சந்தேகமின்றி நம்பிக்கையோடு கேட்போருக்குக் குறைவின்றி ஞானம் கிடைக்கும் வாக்குறுதி." } },
-      { si: { ref: "ගීතාවලිය 121:5", text: "දිවා රෑ දෙකේම ආරක්ෂකයා ලෙස සිට, සියලු නපුරෙන් හා අනතුරෙන් රැක ගනී." }, ta: { ref: "சங்கீதம் 121:5", text: "பகலும் இரவும் காப்பாளராக இருந்து, சகல தீங்கிலிருந்தும் ஆபத்திலிருந்தும் காப்பார்." } },
-      { si: { ref: "1 කොරින්ති 13:8", text: "කිසිදා නොවැටෙන ප්‍රේමය සහ ඉවසීම ඔබේ පවුලේ හා මිතුදම්වල ශක්තිමත් පදනම වේවා." }, ta: { ref: "1 கொரிந்தியர் 13:8", text: "ஒருபோதும் ஒழியாத அன்பும் பொறுமையும் உங்கள் குடும்பம் மற்றும் நட்புகளின் பலமான அடித்தளமாகட்டும்." } },
-      { si: { ref: "යෙසායා 55:11", text: "දෙවියන්වහන්සේගේ වචනය නිෂ්ඵල නොවී, තම අරමුණ ඉෂ්ට කර ඔබේ උත්සාහයන් සඵල කරයි." }, ta: { ref: "ஏசாயா 55:11", text: "கடவுளின் வார்த்தை வீணாகாமல், தம் சித்தத்தை நிறைவேற்றி உங்கள் முயற்சிகளை வாய்க்கச் செய்யும்." } },
-      { si: { ref: "මතෙව් 19:26", text: "මිනිස් සීමාවන් ඉක්මවා දෙවියන්වහන්සේට සියල්ල කළ හැකි බවට ඇති බලාපොරොත්තුව, වසා තිබුණු දොරටු විවෘත කරයි." }, ta: { ref: "மத்தேயு 19:26", text: "மனித வரம்புகளைக் கடந்து கடவுளால் சகலமும் கூடும் என்ற நம்பிக்கை, மூடப்பட்ட கதவுகளைத் திறக்கும்." } },
-      { si: { ref: "ද්විතීය කථාව 28:12", text: "ස්වර්ගීය ධන ගබඩාව විවෘත කර, නියම කාලයට ආශීර්වාද වර්ෂාව දී ඔබේ අත්වල ක්‍රියාවලට සාර්ථකත්වය දෙයි." }, ta: { ref: "உபாகமம் 28:12", text: "நல்ல பொக்கிஷசாலையைத் திறந்து, தகுந்த காலத்தில் மழையைப் பொழிந்து கைகளின் செயல்களை ஆசீர்வதிப்பார்." } },
-      { si: { ref: "හිතෝපදේශ 18:10", text: "ස්වාමින්වහන්සේගේ නාමය බලවත් කුළුණක් ලෙස ආරක්ෂාව සපයයි; ඔබේ නිවස හා හදවත සුරක්ෂිතය." }, ta: { ref: "நீதிமொழிகள் 18:10", text: "கர்த்தரின் நாமம் பலத்த துருமாக இருந்து பாதுகாப்பளிக்கும்; உங்கள் இல்லமும் இதயமும் பாதுகாப்பாகும்." } },
-      { si: { ref: "යෙසායා 43:18–19", text: "පුරාණ දේවල් පසුපස තබා, කාන්තාරයේ පවා අලුත් මාවත් හා ගංගා සාදන නව ආරම්භයක් ඔබට හිමි වේ." }, ta: { ref: "ஏசாயா 43:18–19", text: "பழையவற்றை மறந்து, வனாந்தரத்திலும் புதிய வழிகளையும் ஆறுகளையும் உண்டாக்கும் புதிய தொடக்கம் கிடைக்கும்." } },
-      { si: { ref: "3 යොහන් 1:2", text: "ආත්මයේ සරුසාරකමත්, සෞඛ්‍යයත්, සමෘධියත් පතා කරන ආශීර්වාදය ඔබේ ජීවිතයේ සැබෑ වේවා." }, ta: { ref: "3 யோவான் 1:2", text: "ஆத்துமாவின் செழிப்பும், ஆரோக்கியமும், சுகமும் நிலைத்திருக்கக் கோரும் ஆசீர்வாதம் நிறைவேறட்டும்." } },
-      { si: { ref: "රෝම 8:39", text: "කිසිදු බලවේගයකට හෝ තත්වයකට දෙවියන්වහන්සේගේ ප්‍රේමයෙන් වෙන් කළ නොහැකි බවට සහතිකය ස්ථිරය." }, ta: { ref: "ரோமர் 8:39", text: "எந்த சக்தியாலும் சூழ்நிலையாலும் கடவுளின் அன்பிலிருந்து பிரிக்க முடியாது என்ற உறுதிப்பாடு நிலையானது." } },
-      { si: { ref: "යොහන් 15:11", text: "ප්‍රීතිය සම්පූර්ණ වන ලෙස දෙන අභ්‍යන්තර සතුටේ පොරොන්දුව ඔබේ හදවතේ සිනහව හා කෘතඥතාව රඳවයි." }, ta: { ref: "யோவான் 15:11", text: "சந்தோஷம் நிறைவாக இருக்கும்படி அருளப்படும் அகமகிழ்ச்சியின் வாக்குறுதி உங்கள் மகிழ்ச்சியையும் நன்றியையும் காக்கும்." } },
-      { si: { ref: "ගීතාවලිය 32:8", text: "යා යුතු මාර්ගය උගන්වා, ඇස තබා උපදෙස් දෙන දිව්‍ය මඟ පෙන්වීම තීරණවලදී ඔබට පැහැදිලිව පෙනේ." }, ta: { ref: "சங்கீதம் 32:8", text: "நடக்க வேண்டிய வழியைக் காட்டி, கண் வைத்து ஆலோசனை கூறும் வழிகாட்டுதல் முடிவுகளில் தெளிவாகும்." } },
-      { si: { ref: "යොහන් 8:32", text: "සැබෑව දැනගැනීමෙන් ලැබෙන නිදහස හා ආත්මික විමුක්තිය ඔබේ ජීවිතයේ බැඳීම් බිඳ දමයි." }, ta: { ref: "யோவான் 8:32", text: "சத்தியத்தை அறிவதன் மூலம் கிடைக்கும் விடுதலையும் மீட்பும் உங்கள் வாழ்வில் கட்டுகளை உடைக்கும்." } },
-      { si: { ref: "මතෙව් 28:20", text: "යුගය අවසන් වන තෙක් සෑම කලම සමඟ සිටින පොරොන්දුව ඔබේ සෑම ගමනකදීම ස්ථිරව පවතී." }, ta: { ref: "மத்தேயு 28:20", text: "உலக முடிவுவரை எப்போதும் உடனிருக்கும் வாக்குறுதி உங்கள் ஒவ்வொரு பயணத்திலும் உறுதியாக இருக்கும்." } }
+      { heading: "දෙවියන්වහන්සේ ඔබ සමඟ සිටින සේක", text: "භය නොවෙන්න, මක්නිසාද මම නුඹ සමඟ සිටිමි; තැති නොගන්න, මක්නිසාද මම නුඹේ දෙවියන්වහන්සේය. මම නුඹ ශක්තිමත්කොට, නුඹට උපකාර කරන්නෙමි; එසේය, මාගේ ධර්මිෂ්ඨකම නැමති දකුණතින් නුඹ උසුලන්නෙමි.", ref: "📖 යෙසායා 41:10" },
+      { heading: "ඔබේ මුළු සිතින් දෙවියන්වහන්සේ විශ්වාස කරන්න", text: "නුඹේම නුවණෙහි නොපිහිටා, නුඹේ මුළු සිතින් ස්වාමීන්වහන්සේ කෙරෙහි විශ්වාසකරන්න. නුඹේ සියලු මාර්ගවලදී උන්වහන්සේ සලකන්න, එවිට උන්වහන්සේ නුඹේ මාවත් සමතලාකරනවා ඇත.", ref: "📖 හිතෝපදේශ 3:5-6" },
+      { heading: "ස්වාමීන්වහන්සේ ඔබේ එඬේරාය", text: "ස්වාමීන්වහන්සේ මාගේ එඬේරාය; මට හිඟයක් නොවන්නේය. උන්වහන්සේ නිල් ගොදුරු බිම්වල මා ලගින්ට සලස්වනසේක. නිශ්චලවූ දිය අසලින් මා ගෙනයනසේක. උන්වහන්සේ මාගේ ආත්මය ප්‍රාණවත්කරනසේක; ස්වකීය නාමය නිසා ධර්මිෂ්ඨකමේ මාවත්වල මා ගෙනයනසේක.", ref: "📖 ගීතාවලිය 23:1-3" },
+      { heading: "ඔබේ සියලු බර දෙවියන්වහන්සේට භාර දෙන්න", text: "ඔබේ සියලු කරදර උන්වහන්සේ පිට තබන්න; මක්නිසාද උන්වහන්සේ ඔබ ගැන සලකනසේක.", ref: "📖 1 පේතෘස් 5:7" },
+      { heading: "ඔබේ ජීවිතය දෙවියන්වහන්සේට භාර දෙන්න", text: "නුඹේ මාර්ගය ස්වාමීන්වහන්සේට භාරදී උන්වහන්සේ කෙරෙහි විශ්වාසකරන්න; උන්වහන්සේ එය ඉෂ්ටකරනවා ඇත.", ref: "📖 ගීතාවලිය 37:5" },
+      { heading: "බිය නොවී දෙවියන්වහන්සේ කෙරෙහි විශ්වාස කරන්න", text: "නුඹේ සිත කලබල නොවේවා. දෙවියන්වහන්සේ කෙරෙහි විශ්වාසකරන්න; මා කෙරෙහිත් විශ්වාසකරන්න.", ref: "📖 යොහන් 14:1" },
+      { heading: "දෙවියන්වහන්සේගේ සමාදානය සොයන්න", text: "සියලු නුවණ ඉක්මවා යන දෙවියන්වහන්සේගේ සමාදානය, ක්‍රිස්තුස් යේසුස්වහන්සේ තුළ නුඹලාගේ සිත්ද සිතිවිලිද ආරක්ෂාකරනවා ඇත.", ref: "📖 පිලිප්පි 4:7" },
+      { heading: "ඔබේ ජීවිතයේ පළමු තැන දෙවියන්වහන්සේට දෙන්න", text: "නුඹලා පළමුකොට දෙවියන්වහන්සේගේ රාජ්‍යයද උන්වහන්සේගේ ධර්මිෂ්ඨකමද සොයන්න; මේ සියල්ලත් නුඹලාට දෙනු ලබන්නේය.", ref: "📖 මතෙව් 6:33" },
+      { heading: "දෙවියන්වහන්සේ ඔබට ශක්තිය දෙන සේක", text: "මට ශක්තිය දෙන්නාවූ තැනැන්වහන්සේ තුළ මට සියල්ල කළ හැකිය.", ref: "📖 පිලිප්පි 4:13" },
+      { heading: "දෙවියන්වහන්සේගේ ප්‍රේමයෙන් ඔබව කිසිවකට වෙන් කළ නොහැක", text: "මක්නිසාද මරණයටවත් ජීවනයටවත්, දේවදූතයන්ටවත් අධිපතිකම්වලටවත්, වර්තමාන දේවලටවත් අනාගත දේවලටවත්, බලයන්ටවත්, උසටවත් ගැඹුරටවත්, වෙන කිසි මැවිල්ලකටවත් අපගේ ස්වාමීන්වූ ක්‍රිස්තුස් යේසුස්වහන්සේ තුළ තිබෙන දෙවියන්වහන්සේගේ ප්‍රේමයෙන් අප වෙන්කරන්නට නොහැකි බව මට සහතිකය.", ref: "📖 රෝම 8:38-39" },
+      { heading: "දෙවියන්වහන්සේගේ කරුණාව සෑම උදෑසනකම අලුත්ය", text: "ස්වාමීන්වහන්සේගේ කරුණාව නිසා අපි විනාශ නොවීමු; මක්නිසාද උන්වහන්සේගේ අනුකම්පා නිම නොවන්නේය. ඒවා සෑම උදෑසනකම අලුත්ය. ඔබගේ විශ්වාසවන්තකම මහත්ය.", ref: "📖 විලාප ගී 3:22-23" },
+      { heading: "දෙවියන්වහන්සේ ඔබට ප්‍රඥාව දෙන සේක", text: "නුඹලා අතර යමෙකුට ප්‍රඥාව අඩු නම්, සියල්ලන්ට නොමසුරුව දොස් නොතබා දෙන දෙවියන්වහන්සේගෙන් ඔහු ඉල්ලාවා; එවිට ඔහුට දෙනු ලබන්නේය.", ref: "📖 යාකොබ් 1:5" },
+      { heading: "ඔබේ සිත දෙවියන්වහන්සේ තුළ තබාගන්න", text: "කිසිවක් ගැන කනස්සලු නොවී, සියල්ලෙහිදී ස්තුතිදීම සමඟ යාච්ඤාවෙන්ද කන්නලව්වෙන්ද නුඹලාගේ ඉල්ලීම් දෙවියන්වහන්සේට දන්වන්න.", ref: "📖 පිලිප්පි 4:6" },
+      { heading: "අන් අයට සමාව දෙන්න", text: "එකිනෙකා ගැන ඉවසිලිවන්තව සිට, යමෙකුට විරුද්ධව පැමිණිල්ලක් ඇත්නම් එකිනෙකාට කමාවෙන්න. ස්වාමීන්වහන්සේ නුඹලාට කමාවූ ලෙසම නුඹලාත් කමාවෙන්න.", ref: "📖 කොලොස්සි 3:13" },
+      { heading: "නපුරෙන් ඈත්ව යහපත කරන්න", text: "නපුරෙන් වැළකී යහපත කරන්න; සමාදානය සොයා එය අනුව යන්න.", ref: "📖 ගීතාවලිය 34:14" },
+      { heading: "ඔබේ හදවත ආරක්ෂා කරගන්න", text: "සියල්ලට වඩා නුඹේ සිත ආරක්ෂාකරගන්න; මක්නිසාද ජීවනයේ උල්පත් එයින් නික්මෙන්නේය.", ref: "📖 හිතෝපදේශ 4:23" },
+      { heading: "දෙවියන්වහන්සේ ඔබට මඟ පෙන්වන සේක", text: "නුඹට උගන්වා නුඹ යා යුතු මාර්ගය පෙන්වා දෙන්නෙමි; නුඹ කෙරෙහි මාගේ ඇස තබා නුඹට මන්ත්‍රණය දෙන්නෙමි.", ref: "📖 ගීතාවලිය 32:8" },
+      { heading: "ඔබේ ජීවිතය අලුත් කරගන්න", text: "මේ ලෝකයේ ආකාරයට සමාන නොවී, නුඹලාගේ සිත අලුත්කරගැනීමෙන් වෙනස්වෙන්න. එවිට දෙවියන්වහන්සේගේ කැමැත්ත, එනම් යහපත්වූ ප්‍රසන්නවූ සම්පූර්ණවූ කැමැත්ත කුමක්දැයි නුඹලාට තේරුම්ගත හැකි වන්නේය.", ref: "📖 රෝම 12:2" },
+      { heading: "දෙවියන්වහන්සේ ඔබේ ආලෝකයය", text: "ස්වාමීන්වහන්සේ මාගේ ආලෝකයද මාගේ ගැළවීමද වනසේක; මම කාට භයවෙම්ද? ස්වාමීන්වහන්සේ මාගේ ජීවිතයේ ශක්තියය; මම කාට තැතිගනිම්ද?", ref: "📖 ගීතාවලිය 27:1" },
+      { heading: "දෙවියන්වහන්සේගේ වචනය අනුව ජීවත් වන්න", text: "නුඹගේ වචනය මාගේ පාදවලට පහනක්ය, මාගේ මාර්ගයට ආලෝකයක්ය.", ref: "📖 ගීතාවලිය 119:105" },
+      { heading: "දෙවියන්වහන්සේ ඔබේ අවශ්‍යතා සපුරාලන සේක", text: "මාගේ දෙවියන්වහන්සේ ක්‍රිස්තුස් යේසුස්වහන්සේ තුළ තමන්වහන්සේගේ මහිමයේ සම්පතේ ප්‍රකාරයට නුඹලාගේ සියලු හිඟකම් සපුරාලනසේක.", ref: "📖 පිලිප්පි 4:19" },
+      { heading: "ඔබේ ජීවිතයේ බියට ඉඩ නොදෙන්න", text: "මක්නිසාද දෙවියන්වහන්සේ අපට දුන්නේ බියගුලුකමේ ආත්මයක් නොව, බලයේත් ප්‍රේමයේත් සිහිබුද්ධියේත් ආත්මයකි.", ref: "📖 2 තිමෝති 1:7" },
+      { heading: "දෙවියන්වහන්සේ ඔබට විවේකය දෙන සේක", text: "වෙහෙසවූ බර උසුලන්නෙනි, සියල්ලෙනි, මා වෙත එන්න; මම නුඹලාට සහනය දෙමි.", ref: "📖 මතෙව් 11:28" },
+      { heading: "සියල්ලට වඩා ප්‍රේමය තෝරාගන්න", text: "ප්‍රේමය බොහෝ කල් ඉවසන්නේය, කරුණාවන්ත වන්නේය; ප්‍රේමය ඊර්ෂ්‍යා වන්නේ නැත; ප්‍රේමය පාරට්ටු කරගන්නේ නැත, උඩඟු වන්නේ නැත.", ref: "📖 1 කොරින්ති 13:4" },
+      { heading: "ඔබේ ජීවිතය තුළ දෙවියන්වහන්සේට ස්තුති කරන්න", text: "සියල්ලේදී ස්තුතිකරන්න; මක්නිසාද ක්‍රිස්තුස් යේසුස්වහන්සේ තුළ නුඹලා ගැන දෙවියන්වහන්සේගේ කැමැත්ත මෙයයි.", ref: "📖 1 තෙසලෝනික 5:18" },
+      { heading: "දෙවියන්වහන්සේ ඔබව කිසිදා අත් නොහරින සේක", text: "නුඹලාගේ හැසිරීම මුදලට ඇති ආශාවෙන් තොරව තිබේවා; නුඹලාට තිබෙන දේවලින් සෑහීමට පත්වෙන්න. මක්නිසාද උන්වහන්සේම, මම කිසිසේත් නුඹ අත් නොහරිමි, නුඹව අත් නොදමමි යි කියා තිබෙනසේක.", ref: "📖 හෙබ්‍රෙව් 13:5" },
+      { heading: "ඔබේ සතුරන්ටත් ප්‍රේම කරන්න", text: "නුඹලාගේ සතුරන්ට ප්‍රේමකරන්න; නුඹලාට ශාපකරන්නන්ට ආශීර්වාදකරන්න; නුඹලාට වෛරකරන්නන්ට යහපත කරන්න; නුඹලාට නින්දාකරන්නන් උදෙසාත් පීඩාකරන්නන් උදෙසාත් යාච්ඤාකරන්න.", ref: "📖 මතෙව් 5:44" },
+      { heading: "දෙවියන්වහන්සේ ඔබේ ජීවිතය වෙනස් කරන සේක", text: "යමෙක් ක්‍රිස්තුස්වහන්සේ තුළ සිටී නම් ඔහු අලුත් මැවිල්ලකි. පරණ දේ පහව ගියේය; බලව, සියල්ල අලුත් වී තිබේ.", ref: "📖 2 කොරින්ති 5:17" },
+      { heading: "දෙවියන්වහන්සේ ඔබ සමඟ සිටින සේක", text: "ශක්තිමත්ව ධෛර්යමත්ව සිටින්න; භය නොවන්න, තැති නොගන්න; මක්නිසාද නුඹ යන සෑම තැනකදීම නුඹේ දෙවිවූ ස්වාමීන්වහන්සේ නුඹ සමඟ සිටිනසේක.", ref: "📖 යෝෂුවා 1:9" },
+      { heading: "දෙවියන්වහන්සේ සෑම දවසකම ඔබ සමඟ සිටින සේක", text: "බලව, මම ලෝකයේ අවසානය දක්වා සියලු දවසම නුඹලා සමඟ සිටිමි.", ref: "📖 මතෙව් 28:20" }
     ];
 
     const getEntry = (n) => {
@@ -217,6 +416,7 @@
       document.getElementById("nameInput").placeholder = t.namePh;
       document.getElementById("cancelNameBtn").textContent = t.cancel;
       document.getElementById("confirmNameBtn").textContent = t.confirm;
+      document.getElementById("modalAmen").textContent = t.amen;
       document.getElementById("closePromiseBtn").textContent = t.ok;
       document.getElementById("adminTitle").textContent = t.adminTitle;
       document.getElementById("pinPrompt").textContent = t.pinPrompt;
@@ -230,11 +430,12 @@
       if (pendingNum !== null) document.getElementById("nameModalTitle").textContent = t.nameTitle(pendingNum);
       if (activeNum !== null) {
         const entry = getEntry(activeNum);
-        const item = PROMISES[activeNum - 1][lang];
+        const item = PROMISES[activeNum - 1];
         document.getElementById("modalTitle").textContent = t.modalTitle(activeNum);
         document.getElementById("modalOwner").textContent = t.owner(entry ? entry.name : "Selected");
-        document.getElementById("modalVerse").textContent = `“${item.text}”`;
-        document.getElementById("modalRef").textContent = `— ${item.ref}`;
+        document.getElementById("modalHeading").textContent = item.heading;
+        document.getElementById("modalVerse").textContent = item.text;
+        document.getElementById("modalRef").textContent = item.ref;
       }
       renderGrid();
     }
@@ -283,11 +484,13 @@
       activeNum = num;
       renderGrid();
       const t = UI[lang];
-      const item = PROMISES[num - 1][lang];
+      const item = PROMISES[num - 1];
       document.getElementById("modalTitle").textContent = t.modalTitle(num);
       document.getElementById("modalOwner").textContent = t.owner(name);
-      document.getElementById("modalVerse").textContent = `“${item.text}”`;
-      document.getElementById("modalRef").textContent = `— ${item.ref}`;
+      document.getElementById("modalHeading").textContent = item.heading;
+      document.getElementById("modalVerse").textContent = item.text;
+      document.getElementById("modalRef").textContent = item.ref;
+      document.getElementById("modalAmen").textContent = t.amen;
       document.getElementById("promiseModal").classList.add("open");
       try {
         await fetch(`${DB_URL.replace(".json","")}/locked/${num}.json`, {
@@ -346,6 +549,11 @@
       locked = {}; renderGrid();
       await fetch(`${DB_URL.replace(".json","")}/locked.json`, { method: "DELETE" }).catch(()=>{});
     };
+
+    applyLang(); fetchState(); setInterval(fetchState, 2500);
+  </script>
+</body>
+</html>
 
     applyLang(); fetchState(); setInterval(fetchState, 2500);
   </script>
